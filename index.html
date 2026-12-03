@@ -396,7 +396,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="edit-profile-btn" type="button" class="edit-only magnetic-btn min-h-[32px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-inactive font-mono text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
+                    <button id="edit-profile-btn" type="button" class="edit-only min-h-[32px] inline-flex items-center gap-1.5 px-3 py-1 rounded-full pill-inactive font-mono text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
                         <i data-lucide="user-cog" class="w-3.5 h-3.5 text-maroon-hl"></i>
                         <span id="lbl-edit-profile">Edit Header & Bio</span>
                     </button>
@@ -406,7 +406,7 @@
                         <button id="lang-id-btn" type="button" class="px-3 py-1 rounded-full text-primary hover:opacity-75 cursor-pointer transition-colors">ID</button>
                     </div>
 
-                    <button id="theme-toggle-btn" type="button" class="magnetic-btn min-h-[32px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full pill-inactive font-mono text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
+                    <button id="theme-toggle-btn" type="button" class="min-h-[32px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full pill-inactive font-mono text-[10.5px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
                         <i id="theme-icon" data-lucide="sun" class="w-3.5 h-3.5 text-maroon-hl"></i>
                         <span id="theme-label">Light</span>
                     </button>
@@ -503,7 +503,7 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                     <div id="filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full pb-1 sm:pb-0"></div>
-                    <button id="add-workplace-btn" type="button" class="edit-only magnetic-btn shrink-0 min-h-[36px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-maroon font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
+                    <button id="add-workplace-btn" type="button" class="edit-only shrink-0 min-h-[36px] inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full btn-maroon font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-colors">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                         <span id="lbl-add-workplace">Add Place</span>
                     </button>
@@ -665,22 +665,26 @@
                         <span id="lbl-cat-picker" class="block font-mono text-[10.5px] text-[#E5E5E5]">
                             Categories (select one or more):
                         </span>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                             <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="single_post" class="alan-cat-cb accent-[#740A03]">
-                                <span data-cat-text="single_post">Single Post</span>
+                                <input type="checkbox" value="single_post" class="alan-cat-cb accent-[#740A03] shrink-0">
+                                <span data-cat-text="single_post" class="truncate">Single Post</span>
                             </label>
                             <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="carousel" class="alan-cat-cb accent-[#740A03]">
-                                <span data-cat-text="carousel">Carousel</span>
+                                <input type="checkbox" value="carousel" class="alan-cat-cb accent-[#740A03] shrink-0">
+                                <span data-cat-text="carousel" class="truncate">Carousel</span>
                             </label>
                             <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="cover_video" class="alan-cat-cb accent-[#740A03]">
-                                <span data-cat-text="cover_video">Cover Video</span>
+                                <input type="checkbox" value="cover_video" class="alan-cat-cb accent-[#740A03] shrink-0">
+                                <span data-cat-text="cover_video" class="truncate">Cover Video</span>
                             </label>
                             <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="video_editing" class="alan-cat-cb accent-[#740A03]">
-                                <span data-cat-text="video_editing">Video Editing</span>
+                                <input type="checkbox" value="video_editing" class="alan-cat-cb accent-[#740A03] shrink-0">
+                                <span data-cat-text="video_editing" class="truncate">Video Editing</span>
+                            </label>
+                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="etc" class="alan-cat-cb accent-[#740A03] shrink-0">
+                                <span data-cat-text="etc" class="truncate">etc</span>
                             </label>
                         </div>
                     </div>
@@ -689,30 +693,22 @@
                         <span id="lbl-tools-picker" class="block font-mono text-[10.5px] text-[#E5E5E5]">
                             Tools used for this work:
                         </span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="adobe illustrator" class="alan-tool-cb accent-[#740A03]">
-                                <span>adobe illustrator</span>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="adobe illustrator" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="truncate">adobe illustrator</span>
                             </label>
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="adobe photoshop" class="alan-tool-cb accent-[#740A03]">
-                                <span>adobe photoshop</span>
+                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="adobe photoshop" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="truncate">adobe photoshop</span>
                             </label>
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="figma" class="alan-tool-cb accent-[#740A03]">
-                                <span>figma</span>
+                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="capcut" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="truncate">capcut</span>
                             </label>
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="capcut" class="alan-tool-cb accent-[#740A03]">
-                                <span>capcut</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="premiere pro" class="alan-tool-cb accent-[#740A03]">
-                                <span>premiere pro</span>
-                            </label>
-                            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="after effects" class="alan-tool-cb accent-[#740A03]">
-                                <span>after effects</span>
+                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="after effects" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="truncate">after effects</span>
                             </label>
                         </div>
                         <input type="text" id="alan-custom-tools" placeholder="Other tools (optional)" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
@@ -956,7 +952,8 @@
             single_post: { en: 'Single Post', id: 'Single Post' },
             carousel: { en: 'Carousel', id: 'Carousel' },
             cover_video: { en: 'Cover Video', id: 'Cover Video' },
-            video_editing: { en: 'Video Editing', id: 'Video Editing' }
+            video_editing: { en: 'Video Editing', id: 'Video Editing' },
+            etc: { en: 'etc', id: 'etc' }
         };
 
         const DEFAULT_PROFILE_DATA = {
@@ -1166,6 +1163,26 @@
 
         let appState = cloneDefaults();
 
+        // Sinkronisasi otomatis dua arah antara field EN <-> ID saat diedit
+        function bindBilingualAutoSync(enInput, idInput) {
+            if (!enInput || !idInput) return;
+            let syncing = false;
+
+            enInput.addEventListener('input', () => {
+                if (syncing) return;
+                syncing = true;
+                idInput.value = enInput.value;
+                syncing = false;
+            });
+
+            idInput.addEventListener('input', () => {
+                if (syncing) return;
+                syncing = true;
+                enInput.value = idInput.value;
+                syncing = false;
+            });
+        }
+
         function scrambleHeroName(element, finalLines) {
             if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 element.innerHTML = finalLines.map(escapeHtml).join('<br>');
@@ -1259,18 +1276,6 @@
             document.addEventListener('mouseleave', () => {
                 document.body.classList.remove('pointer-active');
                 if (cursorPill) cursorPill.classList.remove('active');
-            });
-
-            document.querySelectorAll('.magnetic-btn').forEach(btn => {
-                btn.addEventListener('mousemove', (e) => {
-                    const rect = btn.getBoundingClientRect();
-                    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-                    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-                    btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-                });
-                btn.addEventListener('mouseleave', () => {
-                    btn.style.transform = '';
-                });
             });
         }
 
@@ -1865,9 +1870,6 @@
                                     <span class="px-2.5 py-1 rounded-full bg-surface text-primary border border-subtle font-mono text-[9.5px] font-bold uppercase">
                                         ${escapeHtml((proj.tag && proj.tag[currentLang]) || '')}
                                     </span>
-                                    <span class="px-3 py-1 rounded-full btn-maroon font-mono text-[9.5px] font-bold uppercase">
-                                        ${escapeHtml(t.exploreBtn)} ↗
-                                    </span>
                                 </div>
                                 <div class="space-y-0.5">
                                     <div class="hover-title font-display text-xs font-bold uppercase truncate">${escapeHtml(proj.title)}</div>
@@ -1926,6 +1928,8 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Save</button>
                     </div>
                 `;
+                bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
+                bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'editWorkplace') {
                 const w = appState.workplaces[payload.wIdx];
                 titleEl.textContent = currentLang === 'id' ? 'EDIT TEMPAT / SECTION' : 'EDIT WORKPLACE SECTION';
@@ -1943,6 +1947,8 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Update</button>
                     </div>
                 `;
+                bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
+                bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'addCard') {
                 titleEl.textContent = currentLang === 'id' ? `TAMBAH KARTU (${payload.workplaceKey})` : `ADD CARD (${payload.workplaceKey})`;
                 crudForm.innerHTML = `
@@ -1965,6 +1971,9 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Create Card</button>
                     </div>
                 `;
+                bindBilingualAutoSync(document.getElementById('cf-tag-en'), document.getElementById('cf-tag-id'));
+                bindBilingualAutoSync(document.getElementById('cf-role-en'), document.getElementById('cf-role-id'));
+                bindBilingualAutoSync(document.getElementById('cf-desc-en'), document.getElementById('cf-desc-id'));
             } else if (mode === 'editProfile') {
                 const p = appState.profileData;
                 titleEl.textContent = currentLang === 'id' ? 'EDIT HEADER, BIO & KONTAK' : 'EDIT HEADER, BIO & CONTACT';
@@ -1986,6 +1995,8 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Save</button>
                     </div>
                 `;
+                bindBilingualAutoSync(document.getElementById('pf-tag-en'), document.getElementById('pf-tag-id'));
+                bindBilingualAutoSync(document.getElementById('pf-bio-en'), document.getElementById('pf-bio-id'));
             } else if (mode === 'editFooter') {
                 const f = appState.footerData;
                 titleEl.textContent = currentLang === 'id' ? 'EDIT FOOTER' : 'EDIT FOOTER';
@@ -2187,14 +2198,27 @@
             e.preventDefault();
             const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
-            proj.title = document.getElementById('edit-proj-title').value.trim() || proj.title;
+            const otherLang = currentLang === 'en' ? 'id' : 'en';
+            const nextTitle = document.getElementById('edit-proj-title').value.trim() || proj.title;
+            const nextTag = document.getElementById('edit-proj-tag').value.trim().toUpperCase();
+            const nextRole = document.getElementById('edit-proj-role').value.trim();
+            const nextPeriod = document.getElementById('edit-proj-period').value.trim();
+            const nextDesc = document.getElementById('edit-proj-desc').value.trim();
+
+            proj.title = nextTitle;
             proj.tag = proj.tag || { en: '', id: '' };
-            proj.tag[currentLang] = document.getElementById('edit-proj-tag').value.trim().toUpperCase();
+            proj.tag[currentLang] = nextTag;
+            proj.tag[otherLang] = nextTag;
+
             proj.role = proj.role || { en: '', id: '' };
-            proj.role[currentLang] = document.getElementById('edit-proj-role').value.trim();
-            proj.period = document.getElementById('edit-proj-period').value.trim();
+            proj.role[currentLang] = nextRole;
+            proj.role[otherLang] = nextRole;
+
+            proj.period = nextPeriod;
+
             proj.desc = proj.desc || { en: '', id: '' };
-            proj.desc[currentLang] = document.getElementById('edit-proj-desc').value.trim();
+            proj.desc[currentLang] = nextDesc;
+            proj.desc[otherLang] = nextDesc;
 
             if (await saveAppState()) {
                 projInfoEditForm.classList.add('hidden');
