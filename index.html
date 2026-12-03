@@ -75,6 +75,10 @@
             position: relative;
         }
 
+        textarea {
+            resize: none !important;
+        }
+
         .bg-grid-ornament {
             position: fixed;
             inset: 0;
@@ -638,7 +642,7 @@
                         <input type="text" id="edit-proj-role" placeholder="Role" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#121212] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white">
                         <input type="text" id="edit-proj-period" placeholder="Period" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#121212] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white">
                     </div>
-                    <textarea id="edit-proj-desc" rows="2" placeholder="Description" class="w-full px-3 py-2 rounded-lg bg-[#121212] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white"></textarea>
+                    <textarea id="edit-proj-desc" rows="2" placeholder="Description" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#121212] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white resize-none"></textarea>
                     <div class="flex items-center justify-end gap-2">
                         <button type="button" id="cancel-proj-info-btn" class="min-h-[34px] px-3.5 py-1.5 rounded-lg bg-[#262626] text-white font-mono text-[10.5px] font-bold uppercase cursor-pointer">Cancel</button>
                         <button type="submit" id="save-proj-info-btn" class="min-h-[34px] px-4 py-1.5 rounded-lg btn-maroon font-mono text-[10.5px] font-bold uppercase cursor-pointer">Save Card</button>
@@ -656,7 +660,7 @@
                     <div id="proj-deliverables-list" class="grid grid-cols-1 gap-3"></div>
                 </div>
 
-                <form id="alan-add-form" class="edit-only pt-4 border-t border-[#2E2E2E] space-y-3">
+                <form id="alan-add-form" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3">
                     <div id="lbl-alan-form-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
                         + ADD WORK ITEM (FILE OR LINK)
                     </div>
@@ -1846,11 +1850,6 @@
                     card.style.setProperty('--reveal-delay', `${(cIdx % 6) * 55}ms`);
                     card.onclick = () => openProjectModal(proj.id);
 
-                    const itemCount = Array.isArray(proj.items) ? proj.items.length : 0;
-                    const countPillHtml = itemCount > 0
-                        ? `<span class="px-2 py-0.5 rounded-full bg-black/75 text-white border border-white/15 font-mono text-[9px] font-bold">${itemCount}</span>`
-                        : '';
-
                     const mediaHtml = proj.banner
                         ? `<img src="${escapeAttr(proj.banner)}" alt="${escapeAttr(proj.title)}" class="fitted-logo" loading="lazy">`
                         : `
@@ -1862,7 +1861,7 @@
 
                     card.innerHTML = `
                         <div class="card-glare" aria-hidden="true"></div>
-                        <div class="relative aspect-[16/10] w-full bg-elevated flex items-center justify-center p-5 overflow-hidden border-b border-subtle">
+                        <div class="relative aspect-[16/10] w-full bg-elevated flex items-center justify-center p-5 overflow-hidden">
                             ${mediaHtml}
 
                             <div class="hover-layer absolute inset-0 p-3.5 flex flex-col justify-between pointer-events-none">
@@ -1875,19 +1874,6 @@
                                     <div class="hover-title font-display text-xs font-bold uppercase truncate">${escapeHtml(proj.title)}</div>
                                     <div class="hover-sub font-mono text-[10px] font-bold truncate">${escapeHtml(proj.workplace)} • ${escapeHtml((proj.role && proj.role[currentLang]) || '')}</div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <h4 class="font-display text-xs sm:text-[13px] font-bold uppercase text-primary truncate">${escapeHtml(proj.title)}</h4>
-                                <p class="font-mono text-[10.5px] text-muted-custom uppercase mt-0.5 truncate">${escapeHtml(proj.workplace)}</p>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                ${countPillHtml}
-                                <span class="px-2.5 py-1 rounded-md bg-elevated border border-subtle font-mono text-[9.5px] font-bold uppercase text-primary">
-                                    ${escapeHtml((proj.tag && proj.tag[currentLang]) || '')}
-                                </span>
                             </div>
                         </div>
                     `;
@@ -1917,58 +1903,63 @@
                     <input type="text" id="wf-key" placeholder="Filter / Short Name (e.g., Studio Baru)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <input type="text" id="wf-title" placeholder="Section Display Title (e.g., STUDIO BARU)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="wf-role-en" placeholder="Role (EN)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="wf-role-id" placeholder="Role (ID)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="wf-role-en" placeholder="Role (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="wf-role-id" placeholder="Role (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
-                    <input type="text" id="wf-period" placeholder="Period & Location (e.g., Jul 2026 – Present • Bogor)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                    <input type="text" id="wf-sum-en" placeholder="Summary (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                    <input type="text" id="wf-sum-id" placeholder="Summary (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <input type="text" id="wf-period" placeholder="Period & Location (e.g., 2024 – 2025 • Jakarta)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <textarea id="wf-sum-en" rows="2" placeholder="Summary (EN)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none"></textarea>
+                        <textarea id="wf-sum-id" rows="2" placeholder="Ringkasan (ID)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none"></textarea>
+                    </div>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" id="crud-cancel-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
-                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Save</button>
+                        <button type="button" id="cancel-crud-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
+                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
                 bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
                 bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'editWorkplace') {
-                const w = appState.workplaces[payload.wIdx];
+                const wp = appState.workplaces[payload.wIdx];
                 titleEl.textContent = currentLang === 'id' ? 'EDIT TEMPAT / SECTION' : 'EDIT WORKPLACE SECTION';
                 crudForm.innerHTML = `
-                    <input type="text" id="wf-title" value="${escapeAttr(w.displayTitle || '')}" placeholder="Section Display Title" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <input type="text" id="wf-key" value="${escapeAttr(wp.key)}" placeholder="Filter / Short Name" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <input type="text" id="wf-title" value="${escapeAttr(wp.displayTitle)}" placeholder="Section Display Title" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="wf-role-en" value="${escapeAttr((w.role && w.role.en) || '')}" placeholder="Role (EN)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="wf-role-id" value="${escapeAttr((w.role && w.role.id) || '')}" placeholder="Role (ID)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="wf-role-en" value="${escapeAttr((wp.role && wp.role.en) || '')}" placeholder="Role (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="wf-role-id" value="${escapeAttr((wp.role && wp.role.id) || '')}" placeholder="Role (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
-                    <input type="text" id="wf-period" value="${escapeAttr(w.period || '')}" placeholder="Period & Location" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                    <input type="text" id="wf-sum-en" value="${escapeAttr((w.summary && w.summary.en) || '')}" placeholder="Summary (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                    <input type="text" id="wf-sum-id" value="${escapeAttr((w.summary && w.summary.id) || '')}" placeholder="Summary (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <input type="text" id="wf-period" value="${escapeAttr(wp.period || '')}" placeholder="Period & Location" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <textarea id="wf-sum-en" rows="2" placeholder="Summary (EN)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none">${escapeHtml((wp.summary && wp.summary.en) || '')}</textarea>
+                        <textarea id="wf-sum-id" rows="2" placeholder="Ringkasan (ID)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none">${escapeHtml((wp.summary && wp.summary.id) || '')}</textarea>
+                    </div>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" id="crud-cancel-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
-                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Update</button>
+                        <button type="button" id="cancel-crud-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
+                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
                 bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
                 bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'addCard') {
-                titleEl.textContent = currentLang === 'id' ? `TAMBAH KARTU (${payload.workplaceKey})` : `ADD CARD (${payload.workplaceKey})`;
+                titleEl.textContent = currentLang === 'id' ? `TAMBAH KARTU BARU (${payload.workplaceKey})` : `ADD NEW CARD (${payload.workplaceKey})`;
                 crudForm.innerHTML = `
+                    <input type="text" id="cf-title" placeholder="Card / Client / Project Title" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="cf-title" placeholder="Card Title (e.g., Brand X)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="cf-tag-en" placeholder="Badge Tag EN (e.g., BRANDING)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="cf-tag-en" placeholder="Category Tag (EN, e.g., BRANDING)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="cf-tag-id" placeholder="Category Tag (ID, e.g., BRANDING)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="cf-tag-id" placeholder="Badge Tag ID (e.g., BRANDING)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="cf-period" value="2025–2026" placeholder="Period" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="cf-role-en" value="Graphic Designer" placeholder="Role (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="cf-role-id" value="Desainer Grafis" placeholder="Role (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
+                    <input type="text" id="cf-period" value="2025–2026" placeholder="Period (e.g., 2025–2026)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="cf-role-en" value="Graphic Designer" placeholder="Role (EN)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="cf-role-id" value="Desainer Grafis" placeholder="Role (ID)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <textarea id="cf-desc-en" rows="2" placeholder="Description (EN)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none"></textarea>
+                        <textarea id="cf-desc-id" rows="2" placeholder="Deskripsi (ID)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none"></textarea>
                     </div>
-                    <textarea id="cf-desc-en" rows="2" placeholder="Description (EN)" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white"></textarea>
-                    <textarea id="cf-desc-id" rows="2" placeholder="Description (ID)" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white"></textarea>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" id="crud-cancel-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
-                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Create Card</button>
+                        <button type="button" id="cancel-crud-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
+                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Create Card</button>
                     </div>
                 `;
                 bindBilingualAutoSync(document.getElementById('cf-tag-en'), document.getElementById('cf-tag-id'));
@@ -1976,23 +1967,29 @@
                 bindBilingualAutoSync(document.getElementById('cf-desc-en'), document.getElementById('cf-desc-id'));
             } else if (mode === 'editProfile') {
                 const p = appState.profileData;
-                titleEl.textContent = currentLang === 'id' ? 'EDIT HEADER, BIO & KONTAK' : 'EDIT HEADER, BIO & CONTACT';
+                titleEl.textContent = TEXT[currentLang].editHeaderBio;
                 crudForm.innerHTML = `
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="pf-tag-en" value="${escapeAttr((p.archiveTag && p.archiveTag.en) || '')}" placeholder="Archive Tag EN" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="pf-tag-id" value="${escapeAttr((p.archiveTag && p.archiveTag.id) || '')}" placeholder="Archive Tag ID" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="pf-tag-en" value="${escapeAttr((p.archiveTag && p.archiveTag.en) || '')}" placeholder="Top Tag (EN)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="pf-tag-id" value="${escapeAttr((p.archiveTag && p.archiveTag.id) || '')}" placeholder="Top Tag (ID)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
-                    <textarea id="pf-name" rows="2" placeholder="Name (use newline for line break)" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">${escapeHtml(p.heroName || '')}</textarea>
-                    <textarea id="pf-bio-en" rows="4" placeholder="Bio HTML (EN)" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">${escapeHtml((p.bio && p.bio.en) || '')}</textarea>
-                    <textarea id="pf-bio-id" rows="4" placeholder="Bio HTML (ID)" class="w-full px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">${escapeHtml((p.bio && p.bio.id) || '')}</textarea>
+                    <textarea id="pf-name" rows="2" placeholder="Hero Name (use Enter for line break)" class="w-full h-[58px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none">${escapeHtml(p.heroName || '')}</textarea>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <input type="text" id="pf-email" value="${escapeAttr(p.email || '')}" placeholder="Email" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="pf-phone" value="${escapeAttr(p.phone || '')}" placeholder="Phone" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="pf-loc" value="${escapeAttr(p.location || '')}" placeholder="Location" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="pf-email" value="${escapeAttr(p.email || '')}" placeholder="Email" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="pf-phone" value="${escapeAttr(p.phone || '')}" placeholder="Phone" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="pf-loc" value="${escapeAttr(p.location || '')}" placeholder="Location" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block font-mono text-[10.5px] text-[#D4D4D4]">Bio HTML (EN) — gunakan &lt;strong class=&quot;font-bold text-maroon-hl&quot;&gt;...&lt;/strong&gt; untuk bold maroon</label>
+                        <textarea id="pf-bio-en" rows="5" class="w-full h-[126px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none">${escapeHtml((p.bio && p.bio.en) || '')}</textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block font-mono text-[10.5px] text-[#D4D4D4]">Bio HTML (ID) — gunakan &lt;strong class=&quot;font-bold text-maroon-hl&quot;&gt;...&lt;/strong&gt; untuk bold maroon</label>
+                        <textarea id="pf-bio-id" rows="5" class="w-full h-[126px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white resize-none">${escapeHtml((p.bio && p.bio.id) || '')}</textarea>
                     </div>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" id="crud-cancel-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
-                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Save</button>
+                        <button type="button" id="cancel-crud-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
+                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
                 bindBilingualAutoSync(document.getElementById('pf-tag-en'), document.getElementById('pf-tag-id'));
@@ -2003,17 +2000,17 @@
                 crudForm.innerHTML = `
                     <input type="text" id="ff-copy" value="${escapeAttr(f.copyright || '')}" placeholder="Copyright text" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="ff-phone" value="${escapeAttr(f.phone || '')}" placeholder="Phone" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
-                        <input type="text" id="ff-email" value="${escapeAttr(f.email || '')}" placeholder="Email" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="ff-phone" value="${escapeAttr(f.phone || '')}" placeholder="Phone" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
+                        <input type="text" id="ff-email" value="${escapeAttr(f.email || '')}" placeholder="Email" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     </div>
                     <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" id="crud-cancel-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
-                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase cursor-pointer">Save</button>
+                        <button type="button" id="cancel-crud-btn" class="min-h-[36px] px-4 py-1.5 rounded-lg bg-[#262626] font-mono text-xs font-bold uppercase text-white cursor-pointer">Cancel</button>
+                        <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
             }
 
-            const cancelBtn = document.getElementById('crud-cancel-btn');
+            const cancelBtn = document.getElementById('cancel-crud-btn');
             if (cancelBtn) cancelBtn.onclick = closeCrudModal;
 
             crudModal.classList.remove('hidden');
@@ -2027,105 +2024,115 @@
             crudContext = null;
         }
 
+        document.getElementById('close-crud-modal').addEventListener('click', closeCrudModal);
+        crudModal.addEventListener('click', (e) => {
+            if (e.target === crudModal) closeCrudModal();
+        });
+
         crudForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!crudContext) return;
             const t = TEXT[currentLang];
             const { mode, payload } = crudContext;
 
-            if (mode === 'addWorkplace') {
+            if (mode === 'addWorkplace' || mode === 'editWorkplace') {
                 const key = document.getElementById('wf-key').value.trim();
-                const displayTitle = document.getElementById('wf-title').value.trim().toUpperCase();
-                if (!key && !displayTitle) {
-                    showToast(t.needPlaceName);
-                    return;
-                }
-                const finalKey = key || displayTitle;
-                appState.workplaces.push({
-                    key: finalKey,
-                    displayTitle: displayTitle || finalKey.toUpperCase(),
-                    role: {
-                        en: document.getElementById('wf-role-en').value.trim() || 'Creative Role',
-                        id: document.getElementById('wf-role-id').value.trim() || 'Peran Kreatif'
-                    },
-                    period: document.getElementById('wf-period').value.trim() || '2026',
-                    summary: {
-                        en: document.getElementById('wf-sum-en').value.trim() || '',
-                        id: document.getElementById('wf-sum-id').value.trim() || ''
+                const displayTitle = (document.getElementById('wf-title').value.trim() || key).toUpperCase();
+                const roleEn = document.getElementById('wf-role-en').value.trim() || 'Graphic Designer';
+                const roleId = document.getElementById('wf-role-id').value.trim() || roleEn;
+                const period = document.getElementById('wf-period').value.trim() || '2025';
+                const sumEn = document.getElementById('wf-sum-en').value.trim();
+                const sumId = document.getElementById('wf-sum-id').value.trim() || sumEn;
+
+                if (!key) { showToast(t.needPlaceName); return; }
+
+                if (mode === 'addWorkplace') {
+                    if (appState.workplaces.some(w => w.key.toLowerCase() === key.toLowerCase())) {
+                        showToast('Workplace key already exists.');
+                        return;
                     }
-                });
-                if (await saveAppState()) {
-                    renderFilterBar();
-                    renderSections();
-                    closeCrudModal();
-                    showToast(t.addedToast);
-                }
-            } else if (mode === 'editWorkplace') {
-                const w = appState.workplaces[payload.wIdx];
-                if (!w) return;
-                w.displayTitle = document.getElementById('wf-title').value.trim().toUpperCase() || w.displayTitle;
-                w.role = {
-                    en: document.getElementById('wf-role-en').value.trim(),
-                    id: document.getElementById('wf-role-id').value.trim()
-                };
-                w.period = document.getElementById('wf-period').value.trim();
-                w.summary = {
-                    en: document.getElementById('wf-sum-en').value.trim(),
-                    id: document.getElementById('wf-sum-id').value.trim()
-                };
-                if (await saveAppState()) {
-                    renderSections();
-                    closeCrudModal();
-                    showToast(t.updatedToast);
+                    appState.workplaces.push({
+                        key,
+                        displayTitle,
+                        role: { en: roleEn, id: roleId },
+                        period,
+                        summary: { en: sumEn, id: sumId }
+                    });
+                    if (await saveAppState()) {
+                        closeCrudModal();
+                        renderFilterBar();
+                        renderSections();
+                        showToast(t.addedToast);
+                    }
+                } else {
+                    const wp = appState.workplaces[payload.wIdx];
+                    const oldKey = wp.key;
+                    wp.key = key;
+                    wp.displayTitle = displayTitle;
+                    wp.role = { en: roleEn, id: roleId };
+                    wp.period = period;
+                    wp.summary = { en: sumEn, id: sumId };
+                    if (oldKey !== key) {
+                        appState.projects.forEach(p => {
+                            if (p.workplace === oldKey) p.workplace = key;
+                        });
+                        if (activeFilter === oldKey) activeFilter = key;
+                    }
+                    if (await saveAppState()) {
+                        closeCrudModal();
+                        renderFilterBar();
+                        renderSections();
+                        showToast(t.updatedToast);
+                    }
                 }
             } else if (mode === 'addCard') {
                 const title = document.getElementById('cf-title').value.trim();
-                if (!title) {
-                    showToast(t.needCardTitle);
-                    return;
-                }
-                const tagEn = document.getElementById('cf-tag-en').value.trim().toUpperCase() || 'WORK';
-                const tagId = document.getElementById('cf-tag-id').value.trim().toUpperCase() || tagEn;
-                appState.projects.push({
-                    id: `custom-${Date.now()}`,
+                const tagEn = (document.getElementById('cf-tag-en').value.trim() || 'PROJECT').toUpperCase();
+                const tagId = (document.getElementById('cf-tag-id').value.trim() || tagEn).toUpperCase();
+                const roleEn = document.getElementById('cf-role-en').value.trim() || 'Graphic Designer';
+                const roleId = document.getElementById('cf-role-id').value.trim() || roleEn;
+                const period = document.getElementById('cf-period').value.trim() || '2025–2026';
+                const descEn = document.getElementById('cf-desc-en').value.trim();
+                const descId = document.getElementById('cf-desc-id').value.trim() || descEn;
+
+                if (!title) { showToast(t.needCardTitle); return; }
+
+                const newProj = {
+                    id: `proj-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
                     workplace: payload.workplaceKey,
                     title,
                     tag: { en: tagEn, id: tagId },
-                    role: {
-                        en: document.getElementById('cf-role-en').value.trim() || 'Graphic Designer',
-                        id: document.getElementById('cf-role-id').value.trim() || 'Desainer Grafis'
-                    },
-                    period: document.getElementById('cf-period').value.trim() || '2026',
-                    desc: {
-                        en: document.getElementById('cf-desc-en').value.trim() || '',
-                        id: document.getElementById('cf-desc-id').value.trim() || ''
-                    },
+                    role: { en: roleEn, id: roleId },
+                    period,
+                    desc: { en: descEn, id: descId },
                     banner: '',
                     items: []
-                });
+                };
+                appState.projects.push(newProj);
                 if (await saveAppState()) {
+                    closeCrudModal();
                     renderFilterBar();
                     renderSections();
-                    closeCrudModal();
+                    openProjectModal(newProj.id);
                     showToast(t.addedToast);
                 }
             } else if (mode === 'editProfile') {
-                appState.profileData.archiveTag = {
-                    en: document.getElementById('pf-tag-en').value.trim(),
-                    id: document.getElementById('pf-tag-id').value.trim()
-                };
+                const tagEn = document.getElementById('pf-tag-en').value.trim();
+                const tagId = document.getElementById('pf-tag-id').value.trim() || tagEn;
+                const bioEn = document.getElementById('pf-bio-en').value;
+                const bioId = document.getElementById('pf-bio-id').value || bioEn;
+
+                appState.profileData.archiveTag = { en: tagEn, id: tagId };
                 appState.profileData.heroName = document.getElementById('pf-name').value;
-                appState.profileData.bio = {
-                    en: sanitizeRichHtml(document.getElementById('pf-bio-en').value),
-                    id: sanitizeRichHtml(document.getElementById('pf-bio-id').value)
-                };
                 appState.profileData.email = document.getElementById('pf-email').value.trim();
                 appState.profileData.phone = document.getElementById('pf-phone').value.trim();
                 appState.profileData.location = document.getElementById('pf-loc').value.trim();
+                appState.profileData.bio = { en: bioEn, id: bioId };
+
                 if (await saveAppState()) {
+                    closeCrudModal();
                     renderHeaderAndFooter();
                     refreshIcons();
-                    closeCrudModal();
                     showToast(t.updatedToast);
                 }
             } else if (mode === 'editFooter') {
@@ -2133,8 +2140,9 @@
                 appState.footerData.phone = document.getElementById('ff-phone').value.trim();
                 appState.footerData.email = document.getElementById('ff-email').value.trim();
                 if (await saveAppState()) {
-                    renderHeaderAndFooter();
                     closeCrudModal();
+                    renderHeaderAndFooter();
+                    refreshIcons();
                     showToast(t.updatedToast);
                 }
             }
@@ -2143,40 +2151,135 @@
         document.getElementById('add-workplace-btn').addEventListener('click', () => openCrudModal('addWorkplace'));
         document.getElementById('edit-profile-btn').addEventListener('click', () => openCrudModal('editProfile'));
         document.getElementById('edit-footer-btn').addEventListener('click', () => openCrudModal('editFooter'));
-        document.getElementById('close-crud-modal').addEventListener('click', closeCrudModal);
-        crudModal.addEventListener('click', (e) => {
-            if (e.target === crudModal) closeCrudModal();
-        });
 
-        document.getElementById('seed-default-btn').addEventListener('click', async () => {
-            appState = cloneDefaults();
-            activeFilter = 'all';
-            if (await saveAppState()) {
-                applyLanguage(currentLang, false);
-                showToast(TEXT[currentLang].resetToast);
-            }
-        });
+        const projModal = document.getElementById('project-modal');
+        const projInfoForm = document.getElementById('proj-info-edit-form');
+        const alanForm = document.getElementById('alan-add-form');
+        const indoForm = document.getElementById('indo-add-form');
 
-        const projectModal = document.getElementById('project-modal');
-        const projInfoEditForm = document.getElementById('proj-info-edit-form');
+        function resetModalForms() {
+            projInfoForm.classList.add('hidden');
+            pendingAlanFile = null;
+            pendingIndoFiles = [];
+            document.getElementById('alan-work-title').value = '';
+            document.getElementById('alan-work-link').value = '';
+            document.getElementById('alan-custom-tools').value = '';
+            document.getElementById('alan-work-file').value = '';
+            document.getElementById('alan-work-file-label').textContent = TEXT[currentLang].alanFileLbl;
+            document.querySelectorAll('.alan-cat-cb, .alan-tool-cb').forEach(cb => { cb.checked = false; });
+
+            document.getElementById('indo-work-tools').value = '';
+            document.getElementById('indo-work-file').value = '';
+            document.getElementById('indo-work-file-label').textContent = TEXT[currentLang].indoFileLbl;
+        }
 
         function openProjectModal(projId) {
             activeProjectId = projId;
-            projInfoEditForm.classList.add('hidden');
-            const cursorPill = document.getElementById('custom-cursor-pill');
-            if (cursorPill) cursorPill.classList.remove('active');
+            resetModalForms();
             renderProjectModal();
-            projectModal.classList.remove('hidden');
-            projectModal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
+            projModal.classList.remove('hidden');
+            projModal.classList.add('flex');
+            refreshIcons();
         }
 
         function closeProjectModal() {
-            projectModal.classList.add('hidden');
-            projectModal.classList.remove('flex');
-            document.body.style.overflow = '';
-            projInfoEditForm.classList.add('hidden');
+            projModal.classList.add('hidden');
+            projModal.classList.remove('flex');
             activeProjectId = null;
+        }
+
+        function renderProjectModal() {
+            const proj = appState.projects.find(p => p.id === activeProjectId);
+            if (!proj) return;
+            const t = TEXT[currentLang];
+
+            const bannerBox = document.getElementById('proj-modal-banner');
+            if (proj.banner) {
+                bannerBox.innerHTML = `<img src="${escapeAttr(proj.banner)}" alt="${escapeAttr(proj.title)}" class="modal-fitted-logo">`;
+            } else {
+                bannerBox.innerHTML = `
+                    <div class="text-center px-4">
+                        <div class="font-display text-xl sm:text-2xl font-bold uppercase text-white/80">${escapeHtml(proj.title)}</div>
+                        <div class="font-mono text-[11px] text-[#B3B3B3] uppercase mt-1">${escapeHtml(proj.workplace)}</div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('proj-modal-badge').textContent = (proj.tag && proj.tag[currentLang]) || '';
+            document.getElementById('proj-modal-title').textContent = proj.title;
+            document.getElementById('proj-modal-role').textContent = (proj.role && proj.role[currentLang]) || '';
+            document.getElementById('proj-modal-period').textContent = proj.period || '';
+            document.getElementById('proj-modal-desc').textContent = (proj.desc && proj.desc[currentLang]) || '';
+
+            const isIndocement = proj.workplace === 'PT Indocement';
+            alanForm.classList.toggle('hidden', isIndocement);
+            indoForm.classList.toggle('hidden', !isIndocement);
+
+            const items = Array.isArray(proj.items) ? proj.items : [];
+            document.getElementById('proj-deliverables-count').textContent = t.itemsCount(items.length);
+
+            const listEl = document.getElementById('proj-deliverables-list');
+            listEl.innerHTML = '';
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="p-4 rounded-xl bg-[#1A1A1A] border border-[#2A2A2A] font-mono text-xs text-[#B3B3B3]">${escapeHtml(t.emptyDeliverables)}</div>`;
+            } else {
+                items.forEach((it, idx) => {
+                    const cats = Array.isArray(it.categories) ? it.categories : [];
+                    const catText = cats.map(c => (CAT_LABELS[c] && CAT_LABELS[c][currentLang]) || c).join(' • ');
+                    const toolsText = (it.tools || '').trim();
+                    const hasFile = Boolean(it.mediaUrl);
+                    const hasLink = Boolean(normalizeUrl(it.url));
+
+                    const row = document.createElement('div');
+                    row.className = 'p-3.5 rounded-xl bg-[#1A1A1A] hover:bg-[#222222] border border-[#2E2E2E] flex items-center justify-between gap-3 transition-colors';
+
+                    const infoBtn = document.createElement('button');
+                    infoBtn.type = 'button';
+                    infoBtn.className = 'flex-1 min-w-0 text-left flex items-center gap-3 cursor-pointer';
+                    infoBtn.onclick = () => openWorkPreviewModal(idx);
+
+                    const badgeChar = it.mediaType === 'video' ? '▶' : (hasFile ? 'IMG' : '↗');
+                    const subLine = [
+                        catText,
+                        hasFile ? (it.mediaType === 'video' ? 'Video' : 'Image') : '',
+                        hasLink ? 'Link' : '',
+                        toolsText ? `${t.toolsPrefixInline}: ${toolsText}` : ''
+                    ].filter(Boolean).join(' • ');
+
+                    infoBtn.innerHTML = `
+                        <span class="w-8 h-8 rounded-lg bg-[#740A03] text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0">${escapeHtml(badgeChar)}</span>
+                        <div class="min-w-0">
+                            <div class="font-mono text-xs font-bold text-white truncate">${escapeHtml(it.title || 'Untitled')}</div>
+                            <div class="font-mono text-[10.5px] text-[#B3B3B3] truncate">${escapeHtml(subLine)}</div>
+                        </div>
+                    `;
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.title = t.deleteCard;
+                    delBtn.className = 'edit-only w-8 h-8 rounded-lg bg-[#262626] hover:bg-[#740A03] text-white border border-[#383838] flex items-center justify-center shrink-0 cursor-pointer';
+                    delBtn.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>`;
+                    delBtn.onclick = async (e) => {
+                        e.stopPropagation();
+                        const removed = proj.items[idx];
+                        proj.items.splice(idx, 1);
+                        if (await saveAppState()) {
+                            if (removed && removed.mediaUrl) {
+                                await deleteFileFromStorageByUrl(removed.mediaUrl);
+                            }
+                            renderProjectModal();
+                            showToast(t.deletedToast);
+                        }
+                    };
+
+                    row.appendChild(infoBtn);
+                    row.appendChild(delBtn);
+                    listEl.appendChild(row);
+                });
+            }
+
+            refreshIcons();
         }
 
         document.getElementById('proj-edit-info-btn').addEventListener('click', () => {
@@ -2187,41 +2290,42 @@
             document.getElementById('edit-proj-role').value = (proj.role && proj.role[currentLang]) || '';
             document.getElementById('edit-proj-period').value = proj.period || '';
             document.getElementById('edit-proj-desc').value = (proj.desc && proj.desc[currentLang]) || '';
-            projInfoEditForm.classList.toggle('hidden');
+            projInfoForm.classList.remove('hidden');
         });
 
         document.getElementById('cancel-proj-info-btn').addEventListener('click', () => {
-            projInfoEditForm.classList.add('hidden');
+            projInfoForm.classList.add('hidden');
         });
 
-        projInfoEditForm.addEventListener('submit', async (e) => {
+        projInfoForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
-            const otherLang = currentLang === 'en' ? 'id' : 'en';
-            const nextTitle = document.getElementById('edit-proj-title').value.trim() || proj.title;
-            const nextTag = document.getElementById('edit-proj-tag').value.trim().toUpperCase();
-            const nextRole = document.getElementById('edit-proj-role').value.trim();
-            const nextPeriod = document.getElementById('edit-proj-period').value.trim();
-            const nextDesc = document.getElementById('edit-proj-desc').value.trim();
 
-            proj.title = nextTitle;
-            proj.tag = proj.tag || { en: '', id: '' };
-            proj.tag[currentLang] = nextTag;
-            proj.tag[otherLang] = nextTag;
+            const newTitle = document.getElementById('edit-proj-title').value.trim();
+            const newTag = document.getElementById('edit-proj-tag').value.trim();
+            const newRole = document.getElementById('edit-proj-role').value.trim();
+            const newPeriod = document.getElementById('edit-proj-period').value.trim();
+            const newDesc = document.getElementById('edit-proj-desc').value.trim();
 
-            proj.role = proj.role || { en: '', id: '' };
-            proj.role[currentLang] = nextRole;
-            proj.role[otherLang] = nextRole;
-
-            proj.period = nextPeriod;
-
-            proj.desc = proj.desc || { en: '', id: '' };
-            proj.desc[currentLang] = nextDesc;
-            proj.desc[otherLang] = nextDesc;
+            if (newTitle) proj.title = newTitle;
+            if (newTag) {
+                proj.tag = proj.tag || { en: newTag, id: newTag };
+                proj.tag.en = newTag;
+                proj.tag.id = newTag;
+            }
+            if (newRole) {
+                proj.role = proj.role || { en: newRole, id: newRole };
+                proj.role.en = newRole;
+                proj.role.id = newRole;
+            }
+            proj.period = newPeriod;
+            proj.desc = proj.desc || { en: newDesc, id: newDesc };
+            proj.desc.en = newDesc;
+            proj.desc.id = newDesc;
 
             if (await saveAppState()) {
-                projInfoEditForm.classList.add('hidden');
+                projInfoForm.classList.add('hidden');
                 renderSections();
                 renderProjectModal();
                 showToast(TEXT[currentLang].updatedToast);
@@ -2230,140 +2334,20 @@
 
         document.getElementById('proj-delete-card-btn').addEventListener('click', async () => {
             if (!activeProjectId) return;
-            const proj = appState.projects.find(p => p.id === activeProjectId);
-            appState.projects = appState.projects.filter(p => p.id !== activeProjectId);
+            const idx = appState.projects.findIndex(p => p.id === activeProjectId);
+            if (idx === -1) return;
+            const target = appState.projects[idx];
+            appState.projects.splice(idx, 1);
             if (await saveAppState()) {
-                if (proj && proj.banner) await deleteFileFromStorageByUrl(proj.banner);
+                if (target.banner) await deleteFileFromStorageByUrl(target.banner);
+                for (const it of (target.items || [])) {
+                    if (it.mediaUrl) await deleteFileFromStorageByUrl(it.mediaUrl);
+                }
                 closeProjectModal();
                 renderFilterBar();
                 renderSections();
                 showToast(TEXT[currentLang].deletedToast);
             }
-        });
-
-        function renderProjectModal() {
-            const t = TEXT[currentLang];
-            const proj = appState.projects.find(p => p.id === activeProjectId);
-            if (!proj) return;
-
-            const isIndocement = proj.workplace === 'PT Indocement';
-            const items = proj.items || [];
-
-            document.getElementById('proj-modal-banner').innerHTML = proj.banner
-                ? `<img src="${escapeAttr(proj.banner)}" alt="${escapeAttr(proj.title)}" class="modal-fitted-logo">`
-                : `<div class="text-center space-y-1"><div class="font-display text-xl sm:text-2xl font-bold uppercase text-white">${escapeHtml(proj.title)}</div><div class="font-mono text-xs text-[#B3B3B3] uppercase">${escapeHtml(proj.workplace)}</div></div>`;
-
-            document.getElementById('proj-modal-badge').textContent = (proj.tag && proj.tag[currentLang]) || '';
-            document.getElementById('proj-modal-title').textContent = proj.title;
-            document.getElementById('proj-modal-role').textContent = (proj.role && proj.role[currentLang]) || '';
-            document.getElementById('proj-modal-period').textContent = proj.period || '';
-            document.getElementById('proj-modal-desc').textContent = (proj.desc && proj.desc[currentLang]) || '';
-            document.getElementById('proj-deliverables-count').textContent = t.itemsCount(items.length);
-
-            document.getElementById('alan-add-form').classList.toggle('hidden', isIndocement);
-            document.getElementById('indo-add-form').classList.toggle('hidden', !isIndocement);
-
-            const listEl = document.getElementById('proj-deliverables-list');
-            listEl.innerHTML = '';
-
-            if (items.length === 0) {
-                listEl.className = 'grid grid-cols-1 gap-3';
-                listEl.innerHTML = `<div class="p-3.5 rounded-xl bg-[#1C1C1C] border border-[#2E2E2E] font-mono text-xs text-[#B3B3B3]">${escapeHtml(t.emptyDeliverables)}</div>`;
-            } else if (isIndocement) {
-                listEl.className = 'grid grid-cols-2 sm:grid-cols-3 gap-3';
-                items.forEach((it, idx) => {
-                    const card = document.createElement('div');
-                    card.className = 'group relative aspect-[4/5] rounded-xl bg-[#1A1A1A] border border-[#2E2E2E] hover:border-[#740A03] overflow-hidden cursor-pointer transition-colors';
-                    card.onclick = () => openWorkPreviewModal(idx);
-
-                    card.innerHTML = `<img src="${escapeAttr(it.mediaData)}" alt="${escapeAttr(proj.title)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy">`;
-
-                    if (it.tools) {
-                        const badge = document.createElement('div');
-                        badge.className = 'pointer-events-none absolute bottom-2 left-2 right-2 px-2 py-1 rounded bg-black/75 font-mono text-[10px] text-white truncate';
-                        badge.textContent = `${t.toolsPrefixInline} : ${it.tools}`;
-                        card.appendChild(badge);
-                    }
-
-                    const delBtn = document.createElement('button');
-                    delBtn.type = 'button';
-                    delBtn.className = 'edit-only absolute top-2 right-2 z-10 w-7 h-7 rounded-lg bg-black/70 hover:bg-[#740A03] text-white flex items-center justify-center cursor-pointer';
-                    delBtn.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>`;
-                    delBtn.onclick = async (ev) => {
-                        ev.stopPropagation();
-                        const removed = proj.items.splice(idx, 1)[0];
-                        if (await saveAppState()) {
-                            if (removed && removed.mediaData) await deleteFileFromStorageByUrl(removed.mediaData);
-                            renderSections();
-                            renderProjectModal();
-                            showToast(t.deletedToast);
-                        }
-                    };
-
-                    card.appendChild(delBtn);
-                    listEl.appendChild(card);
-                });
-            } else {
-                listEl.className = 'grid grid-cols-1 gap-3';
-                items.forEach((it, idx) => {
-                    const row = document.createElement('div');
-                    row.className = 'p-3.5 rounded-xl btn-maroon flex items-center justify-between gap-3 transition-colors';
-
-                    const clickBtn = document.createElement('button');
-                    clickBtn.type = 'button';
-                    clickBtn.className = 'flex-1 min-w-0 flex items-center justify-between gap-3 text-left cursor-pointer';
-                    clickBtn.onclick = () => openWorkPreviewModal(idx);
-
-                    const catTagsHtml = Array.isArray(it.categories) && it.categories.length > 0
-                        ? it.categories.map(c => `<span class="px-2 py-0.5 rounded bg-black/45 text-white font-mono text-[10px] font-bold uppercase">${escapeHtml((CAT_LABELS[c] && CAT_LABELS[c][currentLang]) || c)}</span>`).join('')
-                        : '';
-
-                    const inlineToolsHtml = it.tools
-                        ? `<span class="font-mono text-[11px] text-white/95">${escapeHtml(t.toolsPrefixInline)} : ${escapeHtml(it.tools)}</span>`
-                        : '';
-
-                    clickBtn.innerHTML = `
-                        <div class="min-w-0 space-y-1.5">
-                            <div class="flex flex-wrap items-center gap-2">
-                                ${catTagsHtml}
-                                ${inlineToolsHtml}
-                            </div>
-                            <div class="font-mono text-sm sm:text-base font-bold text-white leading-snug truncate">
-                                ${escapeHtml(it.title)}
-                            </div>
-                        </div>
-                        <span class="shrink-0 w-7 h-7 rounded-lg bg-black/25 flex items-center justify-center text-white">
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </span>
-                    `;
-
-                    const delBtn = document.createElement('button');
-                    delBtn.type = 'button';
-                    delBtn.className = 'edit-only w-7 h-7 rounded-lg bg-black/35 hover:bg-black/65 text-white flex items-center justify-center cursor-pointer shrink-0';
-                    delBtn.innerHTML = `<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>`;
-                    delBtn.onclick = async (ev) => {
-                        ev.stopPropagation();
-                        const removed = proj.items.splice(idx, 1)[0];
-                        if (await saveAppState()) {
-                            if (removed && removed.mediaData) await deleteFileFromStorageByUrl(removed.mediaData);
-                            renderSections();
-                            renderProjectModal();
-                            showToast(t.deletedToast);
-                        }
-                    };
-
-                    row.appendChild(clickBtn);
-                    row.appendChild(delBtn);
-                    listEl.appendChild(row);
-                });
-            }
-
-            refreshIcons();
-        }
-
-        document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
-        projectModal.addEventListener('click', (e) => {
-            if (e.target === projectModal) closeProjectModal();
         });
 
         document.getElementById('proj-banner-input').addEventListener('change', async (e) => {
@@ -2379,29 +2363,28 @@
             if (!proj) return;
             const t = TEXT[currentLang];
             showToast(t.uploadingToast);
-
             try {
-                const oldUrl = proj.banner;
-                const publicUrl = await uploadFileToStorage(file, 'logos');
+                const oldBanner = proj.banner;
+                const publicUrl = await uploadFileToStorage(file, `banners/${proj.id}`);
                 proj.banner = publicUrl;
                 if (await saveAppState()) {
-                    if (oldUrl) await deleteFileFromStorageByUrl(oldUrl);
+                    if (oldBanner) await deleteFileFromStorageByUrl(oldBanner);
                     renderSections();
                     renderProjectModal();
                     showToast(t.updatedToast);
                 }
             } catch (err) {
-                showToast(`Upload logo gagal: ${err.message || 'Error'}`);
+                showToast(`Upload gagal: ${err.message || 'Error'}`);
             }
         });
 
         document.getElementById('proj-banner-clear-btn').addEventListener('click', async () => {
             const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
-            const oldUrl = proj.banner;
+            const oldBanner = proj.banner;
             proj.banner = '';
             if (await saveAppState()) {
-                if (oldUrl) await deleteFileFromStorageByUrl(oldUrl);
+                if (oldBanner) await deleteFileFromStorageByUrl(oldBanner);
                 renderSections();
                 renderProjectModal();
                 showToast(TEXT[currentLang].deletedToast);
@@ -2417,180 +2400,227 @@
             }
             const check = validateUploadFile(file, ['image/', 'video/']);
             if (!check.ok) {
-                showToast(check.reason);
                 e.target.value = '';
                 pendingAlanFile = null;
                 document.getElementById('alan-work-file-label').textContent = TEXT[currentLang].alanFileLbl;
+                showToast(check.reason);
                 return;
             }
             pendingAlanFile = file;
             document.getElementById('alan-work-file-label').textContent = file.name;
         });
 
-        document.getElementById('alan-add-form').addEventListener('submit', async (e) => {
+        function collectSelectedAlanTools() {
+            const checked = Array.from(document.querySelectorAll('.alan-tool-cb:checked')).map(cb => cb.value.trim());
+            const customRaw = document.getElementById('alan-custom-tools').value.trim();
+            const customParts = customRaw
+                ? customRaw.split(',').map(s => s.trim()).filter(Boolean)
+                : [];
+            return [...checked, ...customParts].join(', ');
+        }
+
+        alanForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!activeProjectId) return;
             const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
             const t = TEXT[currentLang];
 
-            const checkedCats = Array.from(document.querySelectorAll('.alan-cat-cb:checked')).map(cb => cb.value);
-            if (checkedCats.length === 0) {
-                showToast(t.needCat);
-                return;
-            }
+            const selectedCats = Array.from(document.querySelectorAll('.alan-cat-cb:checked')).map(cb => cb.value);
+            const rawTitle = document.getElementById('alan-work-title').value.trim();
+            const rawLink = document.getElementById('alan-work-link').value.trim();
+            const toolsUsed = collectSelectedAlanTools();
 
-            const selectedTools = Array.from(document.querySelectorAll('.alan-tool-cb:checked')).map(cb => cb.value);
-            const customTools = document.getElementById('alan-custom-tools').value.trim();
-            if (customTools) selectedTools.push(customTools);
+            if (selectedCats.length === 0) { showToast(t.needCat); return; }
+            if (!rawLink && !pendingAlanFile) { showToast(t.needInput); return; }
 
-            const title = document.getElementById('alan-work-title').value.trim();
-            const link = normalizeUrl(document.getElementById('alan-work-link').value);
-            const hasFile = Boolean(pendingAlanFile);
+            let mediaUrl = '';
+            let mediaType = '';
 
-            if (!link && !hasFile) {
-                showToast(t.needInput);
-                return;
-            }
-
-            const submitBtn = document.getElementById('alan-submit-btn');
-            submitBtn.disabled = true;
-
-            try {
-                let uploadedUrl = '';
-                let mediaType = '';
-                if (hasFile) {
-                    showToast(t.uploadingToast);
+            if (pendingAlanFile) {
+                showToast(t.uploadingToast);
+                try {
+                    mediaUrl = await uploadFileToStorage(pendingAlanFile, `works/${proj.id}`);
                     mediaType = pendingAlanFile.type.startsWith('video/') ? 'video' : 'image';
-                    uploadedUrl = await uploadFileToStorage(pendingAlanFile, `works/${proj.id}`);
+                } catch (err) {
+                    showToast(`Upload gagal: ${err.message || 'Error'}`);
+                    return;
                 }
+            }
 
-                proj.items.push({
-                    title: title || `${proj.title} #${proj.items.length + 1}`,
-                    categories: checkedCats,
-                    tools: selectedTools.join(', '),
-                    url: link,
-                    mediaType,
-                    mediaData: uploadedUrl
-                });
+            const fallbackTitle = rawTitle
+                || (pendingAlanFile ? pendingAlanFile.name.replace(/\.[^.]+$/, '') : '')
+                || rawLink;
 
-                if (await saveAppState()) {
-                    document.getElementById('alan-work-title').value = '';
-                    document.getElementById('alan-work-link').value = '';
-                    document.getElementById('alan-custom-tools').value = '';
-                    document.getElementById('alan-work-file').value = '';
-                    pendingAlanFile = null;
-                    document.getElementById('alan-work-file-label').textContent = t.alanFileLbl;
-                    document.querySelectorAll('.alan-cat-cb').forEach(cb => { cb.checked = false; });
-                    document.querySelectorAll('.alan-tool-cb').forEach(cb => { cb.checked = false; });
+            proj.items = Array.isArray(proj.items) ? proj.items : [];
+            proj.items.push({
+                title: fallbackTitle,
+                categories: selectedCats,
+                tools: toolsUsed,
+                url: rawLink,
+                mediaUrl,
+                mediaType
+            });
 
-                    renderSections();
-                    renderProjectModal();
-                    showToast(t.addedToast);
-                }
-            } catch (err) {
-                showToast(`Upload gagal: ${err.message || 'Error'}`);
-            } finally {
-                submitBtn.disabled = false;
+            if (await saveAppState()) {
+                resetModalForms();
+                renderProjectModal();
+                showToast(t.addedToast);
             }
         });
 
         document.getElementById('indo-work-file').addEventListener('change', (e) => {
             const files = Array.from(e.target.files || []);
-            const t = TEXT[currentLang];
             const validFiles = [];
             for (const f of files) {
                 const check = validateUploadFile(f, ['image/']);
-                if (!check.ok) {
-                    showToast(`${f.name}: ${check.reason}`);
-                } else {
+                if (check.ok) {
                     validFiles.push(f);
+                } else {
+                    showToast(`${f.name}: ${check.reason}`);
                 }
             }
             pendingIndoFiles = validFiles;
-            if (validFiles.length === 0) {
-                document.getElementById('indo-work-file-label').textContent = t.indoFileLbl;
-            } else {
-                document.getElementById('indo-work-file-label').textContent = t.indoFilesSelected(validFiles.length);
-            }
+            document.getElementById('indo-work-file-label').textContent = pendingIndoFiles.length > 0
+                ? TEXT[currentLang].indoFilesSelected(pendingIndoFiles.length)
+                : TEXT[currentLang].indoFileLbl;
         });
 
-        document.getElementById('indo-add-form').addEventListener('submit', async (e) => {
+        indoForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!activeProjectId) return;
             const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
             const t = TEXT[currentLang];
 
-            if (!Array.isArray(pendingIndoFiles) || pendingIndoFiles.length === 0) {
-                showToast(t.needIndoImg);
-                return;
-            }
+            if (pendingIndoFiles.length === 0) { showToast(t.needIndoImg); return; }
 
-            const submitBtn = document.getElementById('indo-submit-btn');
-            submitBtn.disabled = true;
+            const toolsUsed = document.getElementById('indo-work-tools').value.trim();
+            proj.items = Array.isArray(proj.items) ? proj.items : [];
+
             showToast(t.uploadingToast);
-
             try {
-                const toolsVal = document.getElementById('indo-work-tools').value.trim();
-                const uploadedUrls = await Promise.all(
-                    pendingIndoFiles.map(file => uploadFileToStorage(file, `works/${proj.id}`))
-                );
-
-                uploadedUrls.forEach((url) => {
+                for (const file of pendingIndoFiles) {
+                    const cleanTitle = file.name.replace(/\.[^.]+$/, '');
+                    const publicUrl = await uploadFileToStorage(file, `works/${proj.id}`);
                     proj.items.push({
-                        title: proj.title,
-                        categories: [],
-                        tools: toolsVal,
+                        title: cleanTitle,
+                        categories: ['etc'],
+                        tools: toolsUsed,
                         url: '',
-                        mediaType: 'image',
-                        mediaData: url
+                        mediaUrl: publicUrl,
+                        mediaType: 'image'
                     });
-                });
-
+                }
                 if (await saveAppState()) {
-                    document.getElementById('indo-work-tools').value = '';
-                    document.getElementById('indo-work-file').value = '';
-                    pendingIndoFiles = [];
-                    document.getElementById('indo-work-file-label').textContent = t.indoFileLbl;
-
-                    renderSections();
+                    resetModalForms();
                     renderProjectModal();
                     showToast(t.addedToast);
                 }
             } catch (err) {
                 showToast(`Upload gagal: ${err.message || 'Error'}`);
-            } finally {
-                submitBtn.disabled = false;
             }
+        });
+
+        document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+        projModal.addEventListener('click', (e) => {
+            if (e.target === projModal) closeProjectModal();
         });
 
         const workPreviewModal = document.getElementById('work-preview-modal');
         const workItemEditForm = document.getElementById('work-item-edit-form');
 
-        function openWorkPreviewModal(idx) {
-            activeWorkIdx = idx;
+        function openWorkPreviewModal(itemIdx) {
+            activeWorkIdx = itemIdx;
             workItemEditForm.classList.add('hidden');
             renderWorkPreviewModal();
             workPreviewModal.classList.remove('hidden');
             workPreviewModal.classList.add('flex');
+            refreshIcons();
         }
 
-        function closeWorkPreviewModal() {
-            document.getElementById('preview-stage').innerHTML = '';
-            workItemEditForm.classList.add('hidden');
-            workPreviewModal.classList.add('hidden');
-            workPreviewModal.classList.remove('flex');
+        function renderWorkPreviewModal() {
+            const proj = appState.projects.find(p => p.id === activeProjectId);
+            if (!proj) return;
+            const item = (proj.items || [])[activeWorkIdx];
+            if (!item) return;
+            const t = TEXT[currentLang];
+
+            document.getElementById('preview-top-title').textContent = item.title || 'Untitled';
+            document.getElementById('preview-top-sub').textContent = `${proj.title} • ${proj.workplace}`;
+            document.getElementById('preview-item-title').textContent = item.title || '';
+
+            const catContainer = document.getElementById('preview-categories');
+            catContainer.innerHTML = '';
+            (Array.isArray(item.categories) ? item.categories : []).forEach(c => {
+                const badge = document.createElement('span');
+                badge.className = 'px-2.5 py-0.5 rounded-md badge-maroon font-mono text-[10px] font-bold uppercase';
+                badge.textContent = (CAT_LABELS[c] && CAT_LABELS[c][currentLang]) || c;
+                catContainer.appendChild(badge);
+            });
+
+            const toolsRow = document.getElementById('preview-tools-row');
+            if ((item.tools || '').trim()) {
+                toolsRow.innerHTML = `<span class="text-[#B3B3B3] uppercase">${escapeHtml(t.toolsLbl)}</span> <span class="font-bold text-white">${escapeHtml(item.tools)}</span>`;
+            } else {
+                toolsRow.innerHTML = '';
+            }
+
+            const openLinkBtn = document.getElementById('preview-open-link-btn');
+            const safeUrl = normalizeUrl(item.url);
+            if (safeUrl) {
+                openLinkBtn.href = safeUrl;
+                openLinkBtn.classList.remove('hidden');
+            } else {
+                openLinkBtn.classList.add('hidden');
+            }
+
+            const stage = document.getElementById('preview-stage');
+            stage.innerHTML = '';
+
+            const embedDesc = getEmbedDescriptor(item.url);
+            const frameClass = resolveFrameClass(item, embedDesc);
+
+            if (item.mediaUrl && item.mediaType === 'video') {
+                const frame = document.createElement('div');
+                frame.className = frameClass;
+                frame.innerHTML = `<video src="${escapeAttr(item.mediaUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
+                stage.appendChild(frame);
+            } else if (item.mediaUrl) {
+                const frame = document.createElement('div');
+                frame.className = frameClass;
+                frame.innerHTML = `<img src="${escapeAttr(item.mediaUrl)}" alt="${escapeAttr(item.title || '')}" class="w-full h-full object-contain bg-[#0D0D0D]">`;
+                stage.appendChild(frame);
+            } else if (embedDesc && embedDesc.kind === 'iframe') {
+                const frame = document.createElement('div');
+                frame.className = frameClass;
+                frame.innerHTML = `<iframe src="${escapeAttr(embedDesc.src)}" class="w-full h-full border-0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+                stage.appendChild(frame);
+            } else if (safeUrl) {
+                stage.innerHTML = `
+                    <div class="text-center space-y-3 p-6 max-w-md">
+                        <div class="font-mono text-xs text-[#D4D4D4] break-all">${escapeHtml(safeUrl)}</div>
+                        <a href="${escapeAttr(safeUrl)}" target="_blank" rel="noopener noreferrer" class="min-h-[38px] px-4 py-2 rounded-lg btn-maroon font-mono text-xs font-bold uppercase inline-flex items-center gap-1.5">
+                            <span>${escapeHtml(t.openLinkLbl)}</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                `;
+            } else {
+                stage.innerHTML = `<div class="font-mono text-xs text-[#B3B3B3]">No media preview available.</div>`;
+            }
+
+            refreshIcons();
         }
 
         document.getElementById('preview-edit-item-btn').addEventListener('click', () => {
             const proj = appState.projects.find(p => p.id === activeProjectId);
-            const item = proj && (proj.items || [])[activeWorkIdx];
+            if (!proj) return;
+            const item = (proj.items || [])[activeWorkIdx];
             if (!item) return;
+
             document.getElementById('edit-item-title').value = item.title || '';
             document.getElementById('edit-item-tools').value = item.tools || '';
             document.getElementById('edit-item-url').value = item.url || '';
-            workItemEditForm.classList.toggle('hidden');
+            workItemEditForm.classList.remove('hidden');
         });
 
         document.getElementById('cancel-work-item-btn').addEventListener('click', () => {
@@ -2600,68 +2630,26 @@
         workItemEditForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const proj = appState.projects.find(p => p.id === activeProjectId);
-            const item = proj && (proj.items || [])[activeWorkIdx];
-            if (!item) return;
-            item.title = document.getElementById('edit-item-title').value.trim() || item.title;
-            item.tools = document.getElementById('edit-item-tools').value.trim();
-            item.url = normalizeUrl(document.getElementById('edit-item-url').value);
-            if (await saveAppState()) {
-                workItemEditForm.classList.add('hidden');
-                renderProjectModal();
-                renderWorkPreviewModal();
-                showToast(TEXT[currentLang].updatedToast);
-            }
-        });
-
-        function renderWorkPreviewModal() {
-            const t = TEXT[currentLang];
-            const proj = appState.projects.find(p => p.id === activeProjectId);
             if (!proj) return;
             const item = (proj.items || [])[activeWorkIdx];
             if (!item) return;
 
-            document.getElementById('preview-top-title').textContent = item.title;
-            document.getElementById('preview-top-sub').textContent = `${proj.title} • ${proj.workplace}`;
+            item.title = document.getElementById('edit-item-title').value.trim() || item.title;
+            item.tools = document.getElementById('edit-item-tools').value.trim();
+            item.url = document.getElementById('edit-item-url').value.trim();
 
-            const catsEl = document.getElementById('preview-categories');
-            catsEl.innerHTML = Array.isArray(item.categories)
-                ? item.categories.map(c => `<span class="px-2.5 py-0.5 rounded-md badge-maroon font-mono text-[10px] font-bold uppercase">${escapeHtml((CAT_LABELS[c] && CAT_LABELS[c][currentLang]) || c)}</span>`).join('')
-                : '';
-
-            document.getElementById('preview-item-title').textContent = item.title;
-
-            const toolsRow = document.getElementById('preview-tools-row');
-            toolsRow.textContent = item.tools ? `${t.toolsLbl} ${item.tools}` : '';
-
-            const stage = document.getElementById('preview-stage');
-            const embedDesc = getEmbedDescriptor(item.url);
-            const frameClass = resolveFrameClass(item, embedDesc);
-
-            if (item.mediaData && item.mediaType === 'video') {
-                stage.classList.remove('hidden');
-                stage.innerHTML = `<div class="${frameClass}"><video src="${escapeAttr(item.mediaData)}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video></div>`;
-            } else if (item.mediaData) {
-                stage.classList.remove('hidden');
-                stage.innerHTML = `<div class="${frameClass}"><img src="${escapeAttr(item.mediaData)}" alt="${escapeAttr(item.title)}" class="w-full h-full object-contain"></div>`;
-            } else if (embedDesc) {
-                stage.classList.remove('hidden');
-                stage.innerHTML = `<div class="${frameClass}"><iframe src="${escapeAttr(embedDesc.src)}" class="w-full h-full bg-white" frameborder="0" scrolling="no" allowtransparency="true" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
-            } else {
-                stage.innerHTML = '';
-                stage.classList.add('hidden');
+            if (await saveAppState()) {
+                workItemEditForm.classList.add('hidden');
+                renderWorkPreviewModal();
+                renderProjectModal();
+                showToast(TEXT[currentLang].updatedToast);
             }
+        });
 
-            const openBtn = document.getElementById('preview-open-link-btn');
-            const normalized = normalizeUrl(item.url);
-            if (normalized) {
-                openBtn.href = normalized;
-                openBtn.classList.remove('hidden');
-            } else {
-                openBtn.href = '#';
-                openBtn.classList.add('hidden');
-            }
-
-            refreshIcons();
+        function closeWorkPreviewModal() {
+            document.getElementById('preview-stage').innerHTML = '';
+            workPreviewModal.classList.add('hidden');
+            workPreviewModal.classList.remove('flex');
         }
 
         document.getElementById('close-work-preview-modal').addEventListener('click', closeWorkPreviewModal);
@@ -2671,34 +2659,19 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                if (!authModal.classList.contains('hidden')) {
-                    closeAuthModal();
-                } else if (!crudModal.classList.contains('hidden')) {
-                    closeCrudModal();
-                } else if (!workPreviewModal.classList.contains('hidden')) {
-                    closeWorkPreviewModal();
-                } else if (!projectModal.classList.contains('hidden')) {
-                    closeProjectModal();
-                }
+                if (!authModal.classList.contains('hidden')) closeAuthModal();
+                else if (!crudModal.classList.contains('hidden')) closeCrudModal();
+                else if (!workPreviewModal.classList.contains('hidden')) closeWorkPreviewModal();
+                else if (!projModal.classList.contains('hidden')) closeProjectModal();
             }
         });
 
-        document.getElementById('copy-email-btn').addEventListener('click', async () => {
-            const emailVal = appState.profileData.email || 'ahmadmjd04@gmail.com';
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    await navigator.clipboard.writeText(emailVal);
-                } else {
-                    const temp = document.createElement('input');
-                    temp.value = emailVal;
-                    document.body.appendChild(temp);
-                    temp.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(temp);
-                }
-                showToast(`${TEXT[currentLang].emailCopied} (${emailVal})`);
-            } catch (e) {
-                showToast(emailVal);
+        document.getElementById('seed-default-btn').addEventListener('click', async () => {
+            appState = cloneDefaults();
+            activeFilter = 'all';
+            if (await saveAppState()) {
+                applyLanguage(currentLang, false);
+                showToast(TEXT[currentLang].resetToast);
             }
         });
 
@@ -2706,17 +2679,27 @@
             const toast = document.getElementById('toast');
             toast.textContent = msg;
             toast.classList.remove('hidden');
-            setTimeout(() => toast.classList.add('hidden'), 2700);
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2200);
         }
 
-        window.addEventListener('DOMContentLoaded', async () => {
-            initInteractiveOrnaments();
-            applyLanguage('en', true);
-            await initAuthSession();
-            await loadPortfolioFromCloud();
-            applyLanguage(currentLang, false);
-            refreshIcons();
+        document.getElementById('copy-email-btn').addEventListener('click', () => {
+            const email = appState.profileData.email || '';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).catch(() => {});
+            }
+            showToast(`${TEXT[currentLang].emailCopied}: ${email}`);
         });
+
+        (async function bootstrap() {
+            initInteractiveOrnaments();
+            applyLanguage('en', false);
+            await loadPortfolioFromCloud();
+            applyLanguage(currentLang, true);
+            await initAuthSession();
+        })();
     </script>
 </body>
 </html>
