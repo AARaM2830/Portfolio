@@ -368,6 +368,41 @@
             .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
             .work-card { transition: none !important; transform: none !important; }
         }
+        
+        *::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        *::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        *::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.22);
+            border-radius: 9999px;
+        }
+        
+        *::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(255, 255, 255, 0.38);
+        }
+        
+        body.light-theme *::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.22);
+        }
+        
+        body.light-theme *::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(0, 0, 0, 0.38);
+        }
+        
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+        }
+        
+        body.light-theme * {
+            scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+        }
     </style>
 </head>
 <body class="clean-mode min-h-screen flex flex-col selection:bg-[#740A03] selection:text-white">
