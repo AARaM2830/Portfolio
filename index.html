@@ -231,7 +231,7 @@
         .text-primary { color: var(--text-primary); }
         .text-muted-custom { color: var(--text-muted); }
         .border-subtle { border-color: var(--border-subtle); }
-        .text-maroon-hl { color: var(--maroon-text); }
+        .text-maroon-hl { color: var(--maroon-text) !important; }
 
         .btn-maroon {
             background-color: var(--maroon);
@@ -631,8 +631,8 @@
                 </div>
 
                 <form id="proj-info-edit-form" class="edit-only hidden p-4 rounded-xl bg-[#1A1A1A] border border-[#3A3A3A] space-y-3">
-                    <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
-                        EDIT CARD DETAILS
+                    <div id="lbl-edit-card-header" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
+                        EDIT CARD DETAILS (EN)
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <input type="text" id="edit-proj-title" placeholder="Card title" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#121212] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white">
@@ -697,22 +697,18 @@
                         <span id="lbl-tools-picker" class="block font-mono text-[10.5px] text-[#E5E5E5]">
                             Tools used for this work:
                         </span>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="adobe illustrator" class="alan-tool-cb accent-[#740A03] shrink-0">
-                                <span class="truncate">adobe illustrator</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-stretch">
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="ADOBE ILLUSTRATOR" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="uppercase tracking-wide truncate">ADOBE ILLUSTRATOR</span>
                             </label>
-                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="adobe photoshop" class="alan-tool-cb accent-[#740A03] shrink-0">
-                                <span class="truncate">adobe photoshop</span>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="ADOBE PHOTOSHOP" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="uppercase tracking-wide truncate">ADOBE PHOTOSHOP</span>
                             </label>
-                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="capcut" class="alan-tool-cb accent-[#740A03] shrink-0">
-                                <span class="truncate">capcut</span>
-                            </label>
-                            <label class="flex items-center gap-2 px-2.5 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
-                                <input type="checkbox" value="after effects" class="alan-tool-cb accent-[#740A03] shrink-0">
-                                <span class="truncate">after effects</span>
+                            <label class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] hover:border-[#740A03] font-mono text-[10.5px] text-white cursor-pointer select-none">
+                                <input type="checkbox" value="CAPCUT" class="alan-tool-cb accent-[#740A03] shrink-0">
+                                <span class="uppercase tracking-wide truncate">CAPCUT</span>
                             </label>
                         </div>
                         <input type="text" id="alan-custom-tools" placeholder="Other tools (optional)" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
@@ -843,7 +839,8 @@
             const parser = new DOMParser();
             const doc = parser.parseFromString(String(dirtyHtml || ''), 'text/html');
             const allowedTags = new Set(['P', 'STRONG', 'B', 'EM', 'I', 'BR', 'UL', 'OL', 'LI', 'SPAN']);
-            const allowedSpanClasses = new Set(['font-bold', 'text-maroon-hl']);
+            const allowedClassTags = new Set(['SPAN', 'STRONG', 'B', 'EM', 'I', 'P']);
+            const allowedClasses = new Set(['font-bold', 'text-maroon-hl']);
 
             function cleanNode(node) {
                 const children = Array.from(node.childNodes);
@@ -866,10 +863,10 @@
 
                     for (const attr of Array.from(child.attributes)) {
                         const attrName = attr.name.toLowerCase();
-                        if (tag === 'SPAN' && attrName === 'class') {
+                        if (allowedClassTags.has(tag) && attrName === 'class') {
                             const safeClasses = attr.value
                                 .split(/\s+/)
-                                .filter(c => allowedSpanClasses.has(c));
+                                .filter(c => allowedClasses.has(c));
                             if (safeClasses.length > 0) {
                                 child.setAttribute('class', safeClasses.join(' '));
                             } else {
@@ -926,7 +923,9 @@
         const BUCKET_NAME = cfg.SUPABASE_BUCKET || 'portfolio-media';
 
         const urlParams = new URLSearchParams(window.location.search);
-        const wantsEditorUi = urlParams.get('edit') === '1' || window.location.hash === '#editor';
+        const wantsEditorUi = urlParams.get('edit') === '1'
+            || window.location.hash === '#editor'
+            || window.location.pathname.replace(/\/+$/, '') === '/editor';
 
         let currentLang = 'en';
         let isLightTheme = false;
@@ -1059,6 +1058,7 @@
                 clearBanner: 'Clear',
                 editCardInfo: 'Edit Card',
                 deleteCard: 'Delete Card',
+                editCardHeader: 'EDIT CARD DETAILS (ENGLISH)',
                 addCard: '+ Add Card',
                 addWorkplace: 'Add Place',
                 editPlace: 'Edit',
@@ -1116,6 +1116,7 @@
                 clearBanner: 'Hapus Logo',
                 editCardInfo: 'Edit Kartu',
                 deleteCard: 'Hapus Kartu',
+                editCardHeader: 'EDIT DETAIL KARTU (BAHASA INDONESIA)',
                 addCard: '+ Tambah Kartu',
                 addWorkplace: 'Tambah Tempat',
                 editPlace: 'Edit',
@@ -1166,26 +1167,6 @@
         }
 
         let appState = cloneDefaults();
-
-        // Sinkronisasi otomatis dua arah antara field EN <-> ID saat diedit
-        function bindBilingualAutoSync(enInput, idInput) {
-            if (!enInput || !idInput) return;
-            let syncing = false;
-
-            enInput.addEventListener('input', () => {
-                if (syncing) return;
-                syncing = true;
-                idInput.value = enInput.value;
-                syncing = false;
-            });
-
-            idInput.addEventListener('input', () => {
-                if (syncing) return;
-                syncing = true;
-                enInput.value = idInput.value;
-                syncing = false;
-            });
-        }
 
         function scrambleHeroName(element, finalLines) {
             if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1376,6 +1357,14 @@
                         workplaces: Array.isArray(parsed.workplaces) ? parsed.workplaces : def.workplaces,
                         projects: Array.isArray(parsed.projects) ? parsed.projects : def.projects
                     };
+
+                    // Kembalikan default role & desc untuk Alan Creative (ac-01) sesuai masing-masing bahasa
+                    const acDefault = def.projects.find(p => p.id === 'ac-01');
+                    const acCurrent = appState.projects.find(p => p.id === 'ac-01');
+                    if (acDefault && acCurrent) {
+                        acCurrent.role = { ...acDefault.role };
+                        acCurrent.desc = { ...acDefault.desc };
+                    }
                 }
             } catch (err) {
                 console.error('Load cloud error:', err);
@@ -1694,6 +1683,7 @@
             document.getElementById('lbl-clear-banner').textContent = t.clearBanner;
             document.getElementById('lbl-edit-card-info').textContent = t.editCardInfo;
             document.getElementById('lbl-delete-card').textContent = t.deleteCard;
+            document.getElementById('lbl-edit-card-header').textContent = t.editCardHeader;
             document.getElementById('lbl-deliverables-title').textContent = t.deliverablesTitle;
             document.getElementById('lbl-alan-form-title').textContent = t.alanFormTitle;
             document.getElementById('lbl-cat-picker').textContent = t.catPicker;
@@ -1916,8 +1906,6 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
-                bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
-                bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'editWorkplace') {
                 const wp = appState.workplaces[payload.wIdx];
                 titleEl.textContent = currentLang === 'id' ? 'EDIT TEMPAT / SECTION' : 'EDIT WORKPLACE SECTION';
@@ -1938,8 +1926,6 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
-                bindBilingualAutoSync(document.getElementById('wf-role-en'), document.getElementById('wf-role-id'));
-                bindBilingualAutoSync(document.getElementById('wf-sum-en'), document.getElementById('wf-sum-id'));
             } else if (mode === 'addCard') {
                 titleEl.textContent = currentLang === 'id' ? `TAMBAH KARTU BARU (${payload.workplaceKey})` : `ADD NEW CARD (${payload.workplaceKey})`;
                 crudForm.innerHTML = `
@@ -1962,9 +1948,6 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Create Card</button>
                     </div>
                 `;
-                bindBilingualAutoSync(document.getElementById('cf-tag-en'), document.getElementById('cf-tag-id'));
-                bindBilingualAutoSync(document.getElementById('cf-role-en'), document.getElementById('cf-role-id'));
-                bindBilingualAutoSync(document.getElementById('cf-desc-en'), document.getElementById('cf-desc-id'));
             } else if (mode === 'editProfile') {
                 const p = appState.profileData;
                 titleEl.textContent = TEXT[currentLang].editHeaderBio;
@@ -1992,8 +1975,6 @@
                         <button type="submit" class="min-h-[36px] px-5 py-1.5 rounded-lg btn-maroon font-mono text-xs font-bold uppercase text-white cursor-pointer">Save</button>
                     </div>
                 `;
-                bindBilingualAutoSync(document.getElementById('pf-tag-en'), document.getElementById('pf-tag-id'));
-                bindBilingualAutoSync(document.getElementById('pf-bio-en'), document.getElementById('pf-bio-id'));
             } else if (mode === 'editFooter') {
                 const f = appState.footerData;
                 titleEl.textContent = currentLang === 'id' ? 'EDIT FOOTER' : 'EDIT FOOTER';
@@ -2038,11 +2019,11 @@
             if (mode === 'addWorkplace' || mode === 'editWorkplace') {
                 const key = document.getElementById('wf-key').value.trim();
                 const displayTitle = (document.getElementById('wf-title').value.trim() || key).toUpperCase();
-                const roleEn = document.getElementById('wf-role-en').value.trim() || 'Graphic Designer';
-                const roleId = document.getElementById('wf-role-id').value.trim() || roleEn;
+                const roleEn = document.getElementById('wf-role-en').value.trim();
+                const roleId = document.getElementById('wf-role-id').value.trim();
                 const period = document.getElementById('wf-period').value.trim() || '2025';
                 const sumEn = document.getElementById('wf-sum-en').value.trim();
-                const sumId = document.getElementById('wf-sum-id').value.trim() || sumEn;
+                const sumId = document.getElementById('wf-sum-id').value.trim();
 
                 if (!key) { showToast(t.needPlaceName); return; }
 
@@ -2054,7 +2035,7 @@
                     appState.workplaces.push({
                         key,
                         displayTitle,
-                        role: { en: roleEn, id: roleId },
+                        role: { en: roleEn || 'Graphic Designer', id: roleId || 'Desainer Grafis' },
                         period,
                         summary: { en: sumEn, id: sumId }
                     });
@@ -2069,7 +2050,10 @@
                     const oldKey = wp.key;
                     wp.key = key;
                     wp.displayTitle = displayTitle;
-                    wp.role = { en: roleEn, id: roleId };
+                    wp.role = {
+                        en: roleEn || (wp.role && wp.role.en) || 'Graphic Designer',
+                        id: roleId || (wp.role && wp.role.id) || 'Desainer Grafis'
+                    };
                     wp.period = period;
                     wp.summary = { en: sumEn, id: sumId };
                     if (oldKey !== key) {
@@ -2088,12 +2072,12 @@
             } else if (mode === 'addCard') {
                 const title = document.getElementById('cf-title').value.trim();
                 const tagEn = (document.getElementById('cf-tag-en').value.trim() || 'PROJECT').toUpperCase();
-                const tagId = (document.getElementById('cf-tag-id').value.trim() || tagEn).toUpperCase();
+                const tagId = (document.getElementById('cf-tag-id').value.trim() || 'PROYEK').toUpperCase();
                 const roleEn = document.getElementById('cf-role-en').value.trim() || 'Graphic Designer';
-                const roleId = document.getElementById('cf-role-id').value.trim() || roleEn;
+                const roleId = document.getElementById('cf-role-id').value.trim() || 'Desainer Grafis';
                 const period = document.getElementById('cf-period').value.trim() || '2025–2026';
                 const descEn = document.getElementById('cf-desc-en').value.trim();
-                const descId = document.getElementById('cf-desc-id').value.trim() || descEn;
+                const descId = document.getElementById('cf-desc-id').value.trim();
 
                 if (!title) { showToast(t.needCardTitle); return; }
 
@@ -2118,9 +2102,9 @@
                 }
             } else if (mode === 'editProfile') {
                 const tagEn = document.getElementById('pf-tag-en').value.trim();
-                const tagId = document.getElementById('pf-tag-id').value.trim() || tagEn;
+                const tagId = document.getElementById('pf-tag-id').value.trim();
                 const bioEn = document.getElementById('pf-bio-en').value;
-                const bioId = document.getElementById('pf-bio-id').value || bioEn;
+                const bioId = document.getElementById('pf-bio-id').value;
 
                 appState.profileData.archiveTag = { en: tagEn, id: tagId };
                 appState.profileData.heroName = document.getElementById('pf-name').value;
@@ -2210,6 +2194,15 @@
             document.getElementById('proj-modal-role').textContent = (proj.role && proj.role[currentLang]) || '';
             document.getElementById('proj-modal-period').textContent = proj.period || '';
             document.getElementById('proj-modal-desc').textContent = (proj.desc && proj.desc[currentLang]) || '';
+
+            // Jika form Edit Card sedang terbuka saat ganti bahasa, perbarui field sesuai bahasa aktif
+            if (!projInfoForm.classList.contains('hidden')) {
+                document.getElementById('edit-proj-title').value = proj.title || '';
+                document.getElementById('edit-proj-tag').value = (proj.tag && proj.tag[currentLang]) || '';
+                document.getElementById('edit-proj-role').value = (proj.role && proj.role[currentLang]) || '';
+                document.getElementById('edit-proj-period').value = proj.period || '';
+                document.getElementById('edit-proj-desc').value = (proj.desc && proj.desc[currentLang]) || '';
+            }
 
             const isIndocement = proj.workplace === 'PT Indocement';
             alanForm.classList.toggle('hidden', isIndocement);
@@ -2309,20 +2302,19 @@
             const newDesc = document.getElementById('edit-proj-desc').value.trim();
 
             if (newTitle) proj.title = newTitle;
+
+            // Hanya memperbarui bahasa yang sedang aktif (currentLang)
             if (newTag) {
-                proj.tag = proj.tag || { en: newTag, id: newTag };
-                proj.tag.en = newTag;
-                proj.tag.id = newTag;
+                proj.tag = proj.tag || { en: '', id: '' };
+                proj.tag[currentLang] = newTag;
             }
             if (newRole) {
-                proj.role = proj.role || { en: newRole, id: newRole };
-                proj.role.en = newRole;
-                proj.role.id = newRole;
+                proj.role = proj.role || { en: '', id: '' };
+                proj.role[currentLang] = newRole;
             }
             proj.period = newPeriod;
-            proj.desc = proj.desc || { en: newDesc, id: newDesc };
-            proj.desc.en = newDesc;
-            proj.desc.id = newDesc;
+            proj.desc = proj.desc || { en: '', id: '' };
+            proj.desc[currentLang] = newDesc;
 
             if (await saveAppState()) {
                 projInfoForm.classList.add('hidden');
