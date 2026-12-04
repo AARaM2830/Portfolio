@@ -22,7 +22,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./config.js"></script>
@@ -52,15 +52,19 @@
             --maroon: #740A03;
             --maroon-hover: #560601;
             --maroon-text: #C92A1E;
-            --blueprint-line: rgba(201, 42, 30, 0.34);
-            --blueprint-line-strong: rgba(201, 42, 30, 0.68);
+            --blueprint-line: rgba(255, 59, 47, 0.36);
+            --blueprint-line-strong: rgba(255, 59, 47, 0.78);
+            --blueprint-glow: rgba(255, 59, 47, 0.15);
+            --sketch-cream: rgba(242, 239, 233, 0.42);
+            --sketch-cream-soft: rgba(242, 239, 233, 0.22);
+            --sketch-red: rgba(224, 62, 50, 0.48);
             --cream-ink: #F2EFE9;
             --hover-scrim: rgba(17, 17, 17, 0.80);
             --hover-text: #FFFFFF;
             --hover-subtext: #E5E5E5;
             --grid-line: rgba(255, 255, 255, 0.032);
             --crosshair-color: rgba(201, 42, 30, 0.35);
-            --spotlight-color: rgba(116, 10, 3, 0.16);
+            --spotlight-color: rgba(116, 10, 3, 0.10);
         }
 
         body.light-theme {
@@ -74,18 +78,23 @@
             --maroon: #740A03;
             --maroon-hover: #560601;
             --maroon-text: #740A03;
-            --blueprint-line: rgba(116, 10, 3, 0.24);
-            --blueprint-line-strong: rgba(116, 10, 3, 0.58);
+            --blueprint-line: rgba(155, 18, 10, 0.30);
+            --blueprint-line-strong: rgba(185, 24, 14, 0.76);
+            --blueprint-glow: rgba(185, 24, 14, 0.07);
+            --sketch-cream: rgba(25, 23, 21, 0.36);
+            --sketch-cream-soft: rgba(25, 23, 21, 0.18);
+            --sketch-red: rgba(155, 18, 10, 0.40);
             --cream-ink: #111111;
             --hover-scrim: rgba(246, 244, 239, 0.90);
             --hover-text: #000000;
             --hover-subtext: #2B2B2B;
             --grid-line: rgba(0, 0, 0, 0.04);
             --crosshair-color: rgba(116, 10, 3, 0.35);
-            --spotlight-color: rgba(116, 10, 3, 0.09);
+            --spotlight-color: rgba(116, 10, 3, 0.06);
         }
 
         html {
+            font-size: 110%;
             scroll-behavior: smooth;
         }
 
@@ -103,7 +112,7 @@
             resize: none !important;
         }
 
-        /* ================= GOLDEN RATIO HERO BLUEPRINT ================= */
+        /* ================= GOLDEN RATIO & DA VINCI HERO BLUEPRINT ================= */
         .hero-blueprint-section {
             position: relative;
             min-height: 100svh;
@@ -111,18 +120,21 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 1.5rem;
+            padding: 1rem;
             border-bottom: 1px solid var(--border-subtle);
             overflow: hidden;
             z-index: 10;
+            background:
+                radial-gradient(circle at 12% 16%, rgba(116, 10, 3, 0.11), transparent 36%),
+                radial-gradient(circle at 88% 84%, rgba(116, 10, 3, 0.10), transparent 38%);
         }
 
         .golden-canvas-frame {
             position: relative;
             width: 100%;
-            max-width: 1240px;
+            max-width: 1480px;
             aspect-ratio: 16 / 9;
-            min-height: 440px;
+            min-height: 500px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -131,7 +143,7 @@
         @media (max-width: 640px) {
             .golden-canvas-frame {
                 aspect-ratio: auto;
-                min-height: 76svh;
+                min-height: 80svh;
             }
         }
 
@@ -146,43 +158,170 @@
 
         .bp-stroke {
             stroke: var(--blueprint-line);
-            stroke-width: 1;
+            stroke-width: 1.05;
             fill: none;
             vector-effect: non-scaling-stroke;
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            animation: drawStrokeLine 1.35s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
         }
 
         .bp-stroke-strong {
             stroke: var(--blueprint-line-strong);
-            stroke-width: 1.25;
+            stroke-width: 1.3;
             fill: none;
             vector-effect: non-scaling-stroke;
+            filter: drop-shadow(0 0 1.2px var(--blueprint-glow));
         }
 
         .bp-spiral-path {
             stroke: var(--blueprint-line-strong);
-            stroke-width: 1.45;
+            stroke-width: 1.65;
             fill: none;
             vector-effect: non-scaling-stroke;
-            stroke-dasharray: 2400;
-            stroke-dashoffset: 2400;
-            animation: drawGoldenSpiral 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+            filter: drop-shadow(0 0 2px var(--blueprint-glow));
+            stroke-dasharray: 2600;
+            stroke-dashoffset: 2600;
+            animation: drawStrokeLine 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
         }
 
         .bp-grid-draw {
-            stroke-dasharray: 1400;
-            stroke-dashoffset: 1400;
-            animation: drawGoldenSpiral 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            stroke-dasharray: 1600;
+            stroke-dashoffset: 1600;
+            animation: drawStrokeLine 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
         }
 
-        @keyframes drawGoldenSpiral {
+        .bp-crosshair-draw {
+            stroke-dasharray: 60;
+            stroke-dashoffset: 60;
+            animation: drawStrokeLine 0.6s ease-out 1.2s forwards;
+        }
+
+        @keyframes drawStrokeLine {
             to { stroke-dashoffset: 0; }
         }
 
         .bp-label {
-            fill: var(--maroon-text);
+            fill: var(--blueprint-line-strong);
             font-family: 'Space Mono', monospace;
             font-size: 11px;
             letter-spacing: 0.14em;
+            opacity: 0;
+            animation: fadeInBlueprint 0.6s ease-out 1.65s forwards;
+        }
+
+        /* Tahap 1: Ornamen Sketsa digambar lebih dulu (0s - 1.1s) */
+        .dv-line {
+            stroke: var(--sketch-cream);
+            stroke-width: 0.95;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+            stroke-dasharray: 900;
+            stroke-dashoffset: 900;
+            animation: drawStrokeLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+        }
+
+        .dv-line-soft {
+            stroke: var(--sketch-cream-soft);
+            stroke-width: 0.8;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: drawStrokeLine 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+        }
+
+        .dv-line-red {
+            stroke: var(--sketch-red);
+            stroke-width: 0.95;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+            stroke-dasharray: 700;
+            stroke-dashoffset: 700;
+            animation: drawStrokeLine 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+        }
+
+        .dv-note {
+            fill: var(--sketch-cream);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 12px;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            animation: fadeInBlueprint 0.65s ease-out 0.75s forwards;
+        }
+
+        .dv-note-red {
+            fill: var(--sketch-red);
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 11.5px;
+            letter-spacing: 0.03em;
+            opacity: 0;
+            animation: fadeInBlueprint 0.65s ease-out 0.85s forwards;
+        }
+
+        .hero-badge-fade {
+            opacity: 0;
+            animation: fadeInBlueprint 0.6s ease-out 1.75s forwards;
+        }
+
+        @keyframes fadeInBlueprint {
+            to { opacity: 1; }
+        }
+
+        /* Animasi halus lanjutan setelah selesai digambar */
+        .sketch-loop-1 {
+            animation: drawStrokeLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards,
+                       scribbleLoopA 7.5s ease-in-out 1.2s infinite alternate;
+        }
+
+        .sketch-loop-2 {
+            animation: drawStrokeLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards,
+                       scribbleLoopB 6.2s ease-in-out 1.2s infinite alternate;
+        }
+
+        .sketch-loop-3 {
+            animation: drawStrokeLine 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards,
+                       scribbleLoopC 8.8s ease-in-out 1.2s infinite alternate;
+        }
+
+        .sketch-hatch {
+            animation: drawStrokeLine 0.95s ease-out 0.25s forwards,
+                       scribbleHatch 4.8s linear 1.2s infinite;
+        }
+
+        .sketch-ray {
+            animation: drawStrokeLine 0.95s ease-out 0.2s forwards,
+                       scribbleRay 3.6s linear 1.2s infinite;
+        }
+
+        @keyframes scribbleLoopA {
+            0% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: 24; }
+            100% { stroke-dashoffset: -28; }
+        }
+
+        @keyframes scribbleLoopB {
+            0% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: -26; }
+            100% { stroke-dashoffset: 26; }
+        }
+
+        @keyframes scribbleLoopC {
+            0% { stroke-dashoffset: 0; }
+            50% { stroke-dashoffset: 32; }
+            100% { stroke-dashoffset: -20; }
+        }
+
+        @keyframes scribbleHatch {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -120; }
+        }
+
+        @keyframes scribbleRay {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -40; }
         }
 
         .portfolio-wordmark {
@@ -193,11 +332,16 @@
             justify-content: center;
             flex-wrap: nowrap;
             color: var(--cream-ink);
-            font-size: clamp(2.85rem, 10.6vw, 8.8rem);
+            font-size: clamp(2.85rem, 10.2vw, 8.6rem);
             line-height: 0.92;
             letter-spacing: -0.025em;
             user-select: none;
             transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        body.light-theme .portfolio-wordmark {
+            text-shadow: none;
         }
 
         .portfolio-wordmark .glyph {
@@ -245,8 +389,8 @@
             font-family: 'Cormorant Garamond', serif;
             font-style: italic;
             font-size: 0.24em;
-            color: var(--maroon-text);
-            opacity: 0.9;
+            color: var(--blueprint-line-strong);
+            opacity: 0.95;
         }
 
         @keyframes glyphRise {
@@ -264,7 +408,7 @@
             color: var(--maroon-text);
         }
 
-        /* ================= EXISTING STYLES ================= */
+        /* ================= EXISTING & PORTFOLIO STYLES ================= */
         .bg-grid-ornament {
             position: fixed;
             inset: 0;
@@ -302,7 +446,7 @@
             left: 0;
             height: 3px;
             width: 0%;
-            background: linear-gradient(90deg, #740A03, #C92A1E);
+            background: linear-gradient(90deg, #740A03, #FF3B2F);
             z-index: 80;
             pointer-events: none;
             transition: width 0.08s linear;
@@ -553,7 +697,8 @@
             .pulse-dot::after { animation: none !important; }
             .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
             .work-card { transition: none !important; transform: none !important; }
-            .bp-spiral-path, .bp-grid-draw, .portfolio-wordmark .glyph {
+            .bp-spiral-path, .bp-grid-draw, .portfolio-wordmark .glyph,
+            .sketch-loop-1, .sketch-loop-2, .sketch-loop-3, .sketch-hatch, .sketch-ray {
                 animation: none !important;
                 stroke-dashoffset: 0 !important;
                 opacity: 1 !important;
@@ -612,88 +757,245 @@
         Supabase belum dikonfigurasi di <strong>config.js</strong>.
     </div>
 
-    <!-- ================= GOLDEN RATIO BLUEPRINT HERO ================= -->
-    <section id="hero-blueprint" class="hero-blueprint-section" aria-label="Golden Ratio Portfolio Hero">
-        <div id="golden-frame" class="golden-canvas-frame">
-            <!-- SVG Blueprint & Fibonacci Golden Spiral -->
-            <svg class="golden-svg-overlay" viewBox="0 0 1618 1000" preserveAspectRatio="none" aria-hidden="true">
-                <!-- Outer Frame -->
-                <rect x="40" y="40" width="1538" height="920" class="bp-stroke bp-grid-draw" />
+    <!-- SECTION 1: HERO GOLDEN RATIO BLUEPRINT -->
+    <section id="hero-blueprint" class="hero-blueprint-section relative w-full min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-8 select-none">
 
-                <!-- Golden Ratio Vertical Split (61.8% = x: 990.5) -->
-                <line x1="990.5" y1="40" x2="990.5" y2="960" class="bp-stroke-strong bp-grid-draw" />
+        <!-- Layer 1: Background SVG Ornaments + Luminous Golden Ratio Grid -->
+        <div id="golden-frame" class="golden-canvas-frame !absolute inset-0 m-auto w-full h-full flex items-center justify-center pointer-events-none" style="max-width: 1560px; padding: 0;">
+            <svg class="golden-svg-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 
-                <!-- Fibonacci Subdivisions (Right 38.2% block) -->
-                <line x1="990.5" y1="608.8" x2="1578" y2="608.8" class="bp-stroke bp-grid-draw" />
-                <line x1="1214.8" y1="608.8" x2="1214.8" y2="960" class="bp-stroke bp-grid-draw" />
-                <line x1="990.5" y1="747.4" x2="1214.8" y2="747.4" class="bp-stroke bp-grid-draw" />
-                <line x1="1129.1" y1="608.8" x2="1129.1" y2="747.4" class="bp-stroke bp-grid-draw" />
-                <line x1="1129.1" y1="694.4" x2="1214.8" y2="694.4" class="bp-stroke bp-grid-draw" />
+                <!-- 1. LOGO DESIGN CONSTRUCTION CIRCLES (Pojok Kiri Atas) -->
+                <g transform="translate(24, 34) scale(1.25)">
+                    <circle cx="96" cy="96" r="78" class="dv-line sketch-loop-1" />
+                    <circle cx="152" cy="78" r="48" class="dv-line sketch-loop-2" />
+                    <circle cx="144" cy="144" r="34" class="dv-line-red sketch-loop-1" />
+                    <circle cx="96" cy="174" r="64" class="dv-line sketch-loop-3" />
+                    <line x1="12" y1="96" x2="215" y2="96" class="dv-line-soft" />
+                    <line x1="96" y1="10" x2="96" y2="250" class="dv-line-soft" />
+                    <line x1="152" y1="22" x2="152" y2="195" class="dv-line-soft" />
+                    <path d="M 225,52 Q 260,52 260,86" class="dv-line-soft sketch-ray" />
+                    <text x="220" y="38" class="dv-note">Logo Construction Grid</text>
+                    <text x="220" y="54" class="dv-note-red">φ circle ratio • tangent arcs</text>
+                </g>
 
-                <!-- Horizontal Typographic Alignment Guides -->
-                <line x1="40" y1="365" x2="1578" y2="365" class="bp-stroke" />
-                <line x1="40" y1="635" x2="1578" y2="635" class="bp-stroke" />
+                <!-- 2A. MODULAR LAYOUT GRID STUDY (Atas Kiri-Tengah) -->
+                <g transform="translate(565, 22) scale(1.18)">
+                    <rect x="0" y="0" width="168" height="104" class="dv-line sketch-loop-2" />
+                    <rect x="10" y="10" width="44" height="84" class="dv-line-soft sketch-hatch" />
+                    <rect x="62" y="10" width="44" height="38" class="dv-line-soft" />
+                    <rect x="62" y="56" width="44" height="38" class="dv-line-soft sketch-hatch" />
+                    <rect x="114" y="10" width="44" height="84" class="dv-line-soft" />
+                    <line x1="0" y1="114" x2="168" y2="114" class="dv-line-red" />
+                    <text x="178" y="24" class="dv-note">Modular Grid</text>
+                    <text x="178" y="40" class="dv-note-red">columns &amp; gutters</text>
+                </g>
 
-                <!-- Diagonal Construction Lines cutting through 'POR' -->
-                <line x1="120" y1="635" x2="540" y2="290" class="bp-stroke" />
-                <line x1="250" y1="290" x2="620" y2="680" class="bp-stroke" />
+                <!-- 2B. LAYOUT PROPORTION GRID (Tepi Kanan Tengah) -->
+                <g transform="translate(1692, 435) scale(1.25)">
+                    <rect x="0" y="0" width="150" height="102" class="dv-line sketch-loop-1" />
+                    <line x1="50" y1="0" x2="50" y2="102" class="dv-line-soft" />
+                    <line x1="100" y1="0" x2="100" y2="102" class="dv-line-soft" />
+                    <line x1="0" y1="34" x2="150" y2="34" class="dv-line-soft" />
+                    <line x1="0" y1="68" x2="150" y2="68" class="dv-line-soft" />
+                    <rect x="12" y="12" width="76" height="44" class="dv-line-red sketch-loop-2" />
+                    <text x="8" y="122" class="dv-note">Layout Proportion</text>
+                </g>
 
-                <!-- Continuous Golden Ratio Spiral Curve -->
-                <path class="bp-spiral-path"
-                    d="M 40,960
-                       A 950.5,920 0 0,1 990.5,40
-                       A 587.5,568.8 0 0,1 1578,608.8
-                       A 363.2,351.2 0 0,1 1214.8,960
-                       A 224.3,212.6 0 0,1 990.5,747.4
-                       A 138.6,138.6 0 0,1 1129.1,608.8
-                       A 85.7,85.6 0 0,1 1214.8,694.4" />
+                <!-- 3. MONOCHROME COLOR WHEEL / CHROMATIC CIRCLE (Pojok Kanan Atas) -->
+                <g transform="translate(1748, 185) scale(1.25)">
+                    <circle cx="0" cy="0" r="118" class="dv-line sketch-loop-1" />
+                    <circle cx="0" cy="0" r="88" class="dv-line sketch-loop-2" />
+                    <circle cx="0" cy="0" r="56" class="dv-line-red sketch-loop-3" />
+                    <circle cx="0" cy="0" r="24" class="dv-line-soft" />
+                    <line x1="-126" y1="0" x2="126" y2="0" class="dv-line-soft" />
+                    <line x1="0" y1="-126" x2="0" y2="126" class="dv-line-soft" />
+                    <line x1="-89" y1="-89" x2="89" y2="89" class="dv-line-soft" />
+                    <line x1="-89" y1="89" x2="89" y2="-89" class="dv-line-soft" />
+                    <line x1="-110" y1="-63" x2="110" y2="63" class="dv-line-soft" />
+                    <line x1="-63" y1="-110" x2="63" y2="110" class="dv-line-soft" />
+                    <polygon points="0,-88 76,44 -76,44" class="dv-line-red sketch-loop-1" />
+                    <text x="-125" y="-128" class="dv-note">Chromatic Wheel (0°–360°)</text>
+                    <text x="-95" y="142" class="dv-note-red">triadic harmony • no fill</text>
+                </g>
 
-                <!-- Top Ratio Dimension Arrows -->
-                <line x1="44" y1="95" x2="986" y2="95" class="bp-stroke-strong" />
-                <polyline points="54,89 44,95 54,101" class="bp-stroke-strong" />
-                <polyline points="976,89 986,95 976,101" class="bp-stroke-strong" />
+                <!-- 4. ONE-POINT / TWO-POINT PERSPECTIVE GRID (Tepi Kiri Tengah) -->
+                <g transform="translate(18, 435) scale(1.24)">
+                    <line x1="0" y1="74" x2="255" y2="74" class="dv-line-red" />
+                    <circle cx="18" cy="74" r="3" class="dv-line-red" />
+                    <line x1="18" y1="74" x2="235" y2="8" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="42" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="112" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="152" class="dv-line-soft sketch-ray" />
+                    <polygon points="122,42 186,24 186,96 122,86" class="dv-line sketch-loop-1" />
+                    <polygon points="186,24 224,38 224,104 186,96" class="dv-line sketch-loop-2" />
+                    <line x1="122" y1="42" x2="160" y2="52" class="dv-line-soft" />
+                    <line x1="160" y1="52" x2="224" y2="38" class="dv-line-soft" />
+                    <line x1="160" y1="52" x2="160" y2="110" class="dv-line-soft" />
+                    <text x="6" y="-12" class="dv-note">Perspective &amp; Vanishing Point</text>
+                </g>
 
-                <line x1="995" y1="95" x2="1574" y2="95" class="bp-stroke-strong" />
-                <polyline points="1005,89 995,95 1005,101" class="bp-stroke-strong" />
-                <polyline points="1564,89 1574,95 1564,101" class="bp-stroke-strong" />
+                <!-- 5. ANATOMICAL EYE OBSERVING GEOMETRY (Pojok Kiri Bawah) -->
+                <g transform="translate(16, 795) scale(1.12)">
+                    <path d="M 10,88 Q 74,28 148,88 Q 74,148 10,88 Z" class="dv-line sketch-loop-1" />
+                    <path d="M 22,84 Q 76,38 140,84" class="dv-line-soft" />
+                    <circle cx="82" cy="88" r="28" class="dv-line sketch-loop-2" />
+                    <circle cx="82" cy="88" r="12" class="dv-line-red" />
+                    <line x1="120" y1="74" x2="315" y2="22" class="dv-line-soft sketch-ray" />
+                    <line x1="120" y1="102" x2="315" y2="154" class="dv-line-soft sketch-ray" />
+                    <line x1="110" y1="88" x2="315" y2="88" class="dv-line-red sketch-ray" />
+                    <polygon points="315,22 365,68 315,154 276,88" class="dv-line sketch-loop-1" />
+                    <line x1="276" y1="88" x2="365" y2="68" class="dv-line-soft" />
+                    <text x="12" y="182" class="dv-note">Visual Perception &amp; Optical Sightlines</text>
+                </g>
 
-                <!-- Ratio Annotations -->
-                <text x="809" y="25" text-anchor="middle" class="bp-label">1.618</text>
-                <text x="990.5" y="25" text-anchor="middle" class="bp-label" style="font-style: italic; font-size: 14px;">φ</text>
-                <text x="515" y="78" text-anchor="middle" class="bp-label">61.8%</text>
-                <text x="1284" y="78" text-anchor="middle" class="bp-label">38.2%</text>
-                <text x="20" y="500" text-anchor="middle" transform="rotate(-90 20 500)" class="bp-label">1.618</text>
+                <!-- 6. PENTAGON (SEGI 5) & HEXAGON (SEGI 6) CONSTRUCTION (Bawah Kiri-Tengah) -->
+                <g transform="translate(690, 845) scale(1.14)">
+                    <circle cx="82" cy="82" r="64" class="dv-line-soft sketch-loop-3" />
+                    <circle cx="242" cy="82" r="64" class="dv-line-soft sketch-loop-3" />
+                    <polygon points="82,18 143,62 120,134 44,134 21,62" class="dv-line sketch-loop-1" />
+                    <line x1="82" y1="18" x2="120" y2="134" class="dv-line-red sketch-loop-2" />
+                    <line x1="82" y1="18" x2="44" y2="134" class="dv-line-red sketch-loop-2" />
+                    <line x1="21" y1="62" x2="143" y2="62" class="dv-line-soft" />
+                    <polygon points="242,18 297,50 297,114 242,146 187,114 187,50" class="dv-line sketch-loop-2" />
+                    <line x1="242" y1="18" x2="242" y2="146" class="dv-line-soft" />
+                    <line x1="187" y1="50" x2="297" y2="114" class="dv-line-soft" />
+                    <line x1="297" y1="50" x2="187" y2="114" class="dv-line-soft" />
+                    <text x="54" y="172" class="dv-note">segi 5 (pentagon)</text>
+                    <text x="212" y="172" class="dv-note">segi 6 (hexagon)</text>
+                </g>
 
-                <!-- Corner Crosshairs -->
-                <g class="bp-stroke-strong">
-                    <line x1="4" y1="20" x2="36" y2="20" /><line x1="20" y1="4" x2="20" y2="36" />
-                    <line x1="1582" y1="20" x2="1614" y2="20" /><line x1="1598" y1="4" x2="1598" y2="36" />
-                    <line x1="4" y1="980" x2="36" y2="980" /><line x1="20" y1="964" x2="20" y2="996" />
-                    <line x1="1582" y1="980" x2="1614" y2="980" /><line x1="1598" y1="964" x2="1598" y2="996" />
+                <!-- 7. LIGHTING & SHADOW STUDY DIAGRAM (Bawah Tengah-Kanan) -->
+                <g transform="translate(1115, 780) scale(1.18)">
+                    <circle cx="18" cy="18" r="8" class="dv-line-red" />
+                    <line x1="18" y1="4" x2="18" y2="0" class="dv-line" />
+                    <line x1="18" y1="36" x2="18" y2="32" class="dv-line" />
+                    <line x1="4" y1="18" x2="0" y2="18" class="dv-line" />
+                    <line x1="36" y1="18" x2="32" y2="18" class="dv-line" />
+                    <line x1="8" y1="8" x2="11" y2="11" class="dv-line" />
+                    <line x1="25" y1="25" x2="28" y2="28" class="dv-line" />
+                    <line x1="26" y1="22" x2="96" y2="54" class="dv-line-soft sketch-ray" />
+                    <line x1="22" y1="27" x2="72" y2="96" class="dv-line-soft sketch-ray" />
+                    <line x1="28" y1="17" x2="146" y2="62" class="dv-line-soft sketch-ray" />
+                    <circle cx="116" cy="96" r="46" class="dv-line sketch-loop-1" />
+                    <ellipse cx="99" cy="78" rx="12" ry="8" transform="rotate(-32 99 78)" class="dv-line-red" />
+                    <path d="M 86,128 Q 124,136 154,104" class="dv-line sketch-hatch" />
+                    <path d="M 94,135 Q 128,142 158,112" class="dv-line sketch-hatch" />
+                    <ellipse cx="164" cy="144" rx="54" ry="13" class="dv-line-soft sketch-loop-2" />
+                    <text x="148" y="34" class="dv-note">highlight</text>
+                    <text x="144" y="176" class="dv-note">core &amp; cast shadow</text>
+                    <text x="32" y="218" class="dv-note">Lighting &amp; Shadow Study</text>
+                </g>
+
+                <!-- 8. FONT DESIGN CONSTRUCTION ANATOMY 'Ag' — HIGH-CONTRAST SERIF SKETCH (Pojok Kanan Bawah) -->
+                <g transform="translate(1445, 725) scale(1.24)">
+                    <line x1="-18" y1="28" x2="310" y2="28" class="dv-line-soft" />
+                    <line x1="-18" y1="86" x2="310" y2="86" class="dv-line-red sketch-loop-2" />
+                    <line x1="-18" y1="184" x2="310" y2="184" class="dv-line-red sketch-loop-1" />
+                    <line x1="-18" y1="242" x2="310" y2="242" class="dv-line-soft" />
+                    <path d="M 73,28 L 89,28 L 142,178 Q 145,182 153,182 L 153,184 L 111,184 L 111,182 Q 120,182 118,176 L 105,138 L 49,138 L 36,176 Q 34,182 44,182 L 44,184 L 12,184 L 12,182 Q 21,182 24,176 L 75,34 Q 76,30 68,30 Z" class="dv-line sketch-loop-1" />
+                    <polygon points="77,54 52,130 102,130" class="dv-line" />
+                    <circle cx="28" cy="176" r="8" class="dv-line-red" />
+                    <circle cx="132" cy="176" r="8" class="dv-line-red" />
+                    <line x1="40" y1="158" x2="122" y2="158" class="dv-line-soft sketch-hatch" />
+                    <line x1="60" y1="96" x2="94" y2="96" class="dv-line-soft sketch-hatch" />
+                    <ellipse cx="212" cy="116" rx="36" ry="30" class="dv-line sketch-loop-2" />
+                    <ellipse cx="212" cy="116" rx="20" ry="22" class="dv-line-soft" />
+                    <path d="M 244,98 Q 254,84 265,86" class="dv-line sketch-loop-1" />
+                    <circle cx="266" cy="87" r="4.5" class="dv-line-red" />
+                    <path d="M 188,140 Q 174,154 182,166 Q 190,174 222,175 Q 256,176 258,205 Q 260,242 212,242 Q 168,242 168,210 Q 168,186 192,176" class="dv-line sketch-loop-1" />
+                    <ellipse cx="213" cy="209" rx="31" ry="23" class="dv-line sketch-loop-3" />
+                    <line x1="258" y1="184" x2="258" y2="226" class="dv-line-red" />
+                    <rect x="255" y="202" width="6" height="6" class="dv-line-red" />
+                    <circle cx="258" cy="184" r="2.5" class="dv-line-red" />
+                    <rect x="173" y="113" width="6" height="6" class="dv-line-red" />
+                    <rect x="209" y="239" width="6" height="6" class="dv-line-red" />
+                    <text x="318" y="31" class="dv-note">cap height</text>
+                    <text x="318" y="89" class="dv-note">x-height</text>
+                    <text x="318" y="187" class="dv-note">baseline</text>
+                    <text x="318" y="245" class="dv-note">descender</text>
+                    <text x="135" y="282" class="dv-note">Serif Typeface Construction Anatomy</text>
+                </g>
+
+                <!-- ================= LUMINOUS CENTRAL GOLDEN RATIO GRID (Tahap 2: Muncul setelah ornamen) ================= -->
+                <g transform="translate(360, 182)">
+                    <rect x="0" y="0" width="1200" height="630" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="630" y1="0" x2="630" y2="630" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="630" y1="352.3" x2="1200" y2="352.3" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="922.3" y1="352.3" x2="922.3" y2="630" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="630" y1="458.5" x2="922.3" y2="458.5" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="736.2" y1="352.3" x2="736.2" y2="458.5" class="bp-stroke-strong bp-grid-draw" />
+                    <line x1="736.2" y1="418" x2="922.3" y2="418" class="bp-stroke-strong bp-grid-draw" />
+
+                    <line x1="0" y1="210" x2="1200" y2="210" class="bp-stroke" />
+                    <line x1="0" y1="420" x2="1200" y2="420" class="bp-stroke" />
+                    <line x1="315" y1="0" x2="315" y2="630" class="bp-stroke" />
+                    <line x1="915" y1="0" x2="915" y2="630" class="bp-stroke" />
+
+                    <line x1="0" y1="630" x2="630" y2="0" class="bp-stroke" />
+                    <line x1="0" y1="0" x2="1200" y2="630" class="bp-stroke" />
+                    <line x1="630" y1="352.3" x2="922.3" y2="630" class="bp-stroke" />
+                    <line x1="630" y1="458.5" x2="736.2" y2="352.3" class="bp-stroke" />
+
+                    <circle cx="315" cy="315" r="315" class="bp-stroke" />
+                    <circle cx="915" cy="176.15" r="176.15" class="bp-stroke" />
+                    <circle cx="1061.15" cy="491.15" r="138.85" class="bp-stroke" />
+                    <circle cx="776.15" cy="544.25" r="85.75" class="bp-stroke" />
+                    <circle cx="683.1" cy="405.4" r="53.1" class="bp-stroke" />
+                    <circle cx="769" cy="385.15" r="32.85" class="bp-stroke" />
+
+                    <path class="bp-spiral-path"
+                        d="M 0,630
+                           A 630,630 0 0,1 630,0
+                           A 570,352.3 0 0,1 1200,352.3
+                           A 277.7,277.7 0 0,1 922.3,630
+                           A 292.3,171.5 0 0,1 630,458.5
+                           A 106.2,106.2 0 0,1 736.2,352.3
+                           A 65.7,65.7 0 0,1 801.9,418" />
+
+                    <text x="600" y="-14" text-anchor="middle" class="bp-label">1200 × 630 PX • φ 1.618</text>
+                    <text x="315" y="-14" text-anchor="middle" class="bp-label">61.8%</text>
+                    <text x="915" y="-14" text-anchor="middle" class="bp-label">38.2%</text>
+                    <text x="-16" y="315" text-anchor="middle" transform="rotate(-90 -16 315)" class="bp-label">630 PX</text>
+
+                    <g class="bp-stroke-strong bp-crosshair-draw">
+                        <line x1="-16" y1="0" x2="16" y2="0" /><line x1="0" y1="-16" x2="0" y2="16" />
+                        <line x1="1184" y1="0" x2="1216" y2="0" /><line x1="1200" y1="-16" x2="1200" y2="16" />
+                        <line x1="-16" y1="630" x2="16" y2="630" /><line x1="0" y1="614" x2="0" y2="646" />
+                        <line x1="1184" y1="630" x2="1216" y2="630" /><line x1="1200" y1="614" x2="1200" y2="646" />
+                    </g>
+                </g>
+
+                <!-- ================= SEJAJAR PERSIS DENGAN GARIS BINGKAI MERAH ================= -->
+                <g transform="translate(1560, 146)" class="hero-badge-fade">
+                    <rect x="-204" y="-22" width="204" height="30" rx="4" fill="var(--bg-page)" stroke="var(--border-subtle)" stroke-width="1" />
+                    <text x="-102" y="-3" text-anchor="middle" class="dv-note" style="font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; fill: var(--text-muted);">
+                        GOLDEN RATIO GRID
+                    </text>
+                </g>
+
+                <!-- Indikator SCROLL DOWN & Koordinat -->
+                <g transform="translate(435, 845)" class="hero-badge-fade">
+                    <rect x="-10" y="-16" width="295" height="46" rx="4" fill="var(--bg-page)" />
+                    <text x="0" y="2" style="font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; fill: var(--text-primary);">
+                        <tspan id="ui-hero-scroll">SCROLL DOWN</tspan> <tspan style="fill: var(--maroon-text);">↓</tspan>
+                    </text>
+                    <text x="0" y="22" style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; fill: var(--text-muted);">
+                        ID // 06°29'S 106°51'E • φ 1.618
+                    </text>
                 </g>
             </svg>
+        </div>
 
-            <!-- Varied Typography Wordmark: PORTFOLIO with Golden Ratio Gimmick -->
+        <!-- Layer 2: Wordmark PORTFOLIO + Subjudul GRAPHIC DESIGN dengan Background Badge -->
+        <div class="relative z-[4] flex flex-col items-center justify-center text-center pointer-events-auto">
             <h1 id="portfolio-wordmark" class="portfolio-wordmark" aria-label="PORTFOLIO">
                 <span class="glyph glyph-serif" style="--idx:0">P</span><span class="glyph glyph-serif glyph-phi-ring" style="--idx:1">O</span><span class="glyph glyph-italic" style="--idx:2">R</span><span class="glyph glyph-syncopate" style="--idx:3">T</span><span class="glyph glyph-serif" style="--idx:4">F</span><span class="glyph glyph-italic" style="--idx:5">O</span><span class="glyph glyph-serif" style="--idx:6">L</span><span class="glyph glyph-syncopate" style="--idx:7">I</span><span class="glyph glyph-serif" style="--idx:8">O</span>
             </h1>
-
-            <!-- Bottom-Left Blueprint Coordinate & Scroll Cue -->
-            <div class="absolute bottom-6 left-6 sm:bottom-9 sm:left-11 z-10 flex flex-col gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest">
-                <a href="#about-header" class="scroll-cue-btn inline-flex items-center gap-2 text-primary font-bold">
-                    <span id="ui-hero-scroll">SCROLL DOWN</span>
-                    <span class="text-maroon-hl">↓</span>
-                </a>
-                <span class="text-muted-custom opacity-80">ID // 06°29'S 106°51'E • φ 1.618</span>
-            </div>
-
-            <!-- Top-Right Quick Theme Toggle on Hero -->
-            <div class="absolute top-6 right-6 sm:top-9 sm:right-11 z-10 flex items-center gap-2 font-mono text-[10px]">
-                <span class="hidden sm:inline-block px-2.5 py-1 rounded border border-subtle bg-surface/80 text-muted-custom uppercase tracking-wider">
-                    GOLDEN RATIO GRID
-                </span>
-            </div>
+            <p class="hero-badge-fade mt-3 sm:mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-page/90 backdrop-blur-sm border border-subtle shadow-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.42em] text-primary">
+                GRAPHIC DESIGN
+            </p>
         </div>
+
     </section>
 
     <!-- ================= ABOUT & PROFILE HEADER ================= -->
@@ -972,9 +1274,20 @@
                     <div id="proj-deliverables-list" class="grid grid-cols-1 gap-3"></div>
                 </div>
 
-                <form id="alan-add-form" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3">
-                    <div id="lbl-alan-form-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
-                        + ADD WORK ITEM (FILE OR LINK)
+                <!-- Form dengan pilihan Mode Input (Link vs Upload Gambar/Video Multi-File) -->
+                <form id="alan-add-form" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="lbl-alan-form-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
+                            + ADD WORK ITEM (CHOOSE LINK OR IMAGES)
+                        </div>
+                        <div class="inline-flex items-center rounded-lg bg-[#1A1A1A] border border-[#333333] p-0.5 font-mono text-[10px] font-bold">
+                            <button type="button" id="mode-link-btn" class="px-3 py-1 rounded-md btn-maroon uppercase tracking-wider cursor-pointer transition-colors">
+                                Link (IG / YT / Drive)
+                            </button>
+                            <button type="button" id="mode-file-btn" class="px-3 py-1 rounded-md text-[#B3B3B3] hover:text-white uppercase tracking-wider cursor-pointer transition-colors">
+                                Upload Gambar (Multi)
+                            </button>
+                        </div>
                     </div>
 
                     <div class="space-y-1.5">
@@ -1026,20 +1339,26 @@
                         <input type="text" id="alan-custom-tools" placeholder="Other tools (optional)" class="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" id="alan-work-title" placeholder="Work title (e.g., Sumpah Pemuda)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
-                        <input type="text" id="alan-work-link" placeholder="Instagram / YouTube / Drive link (optional)" class="min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
-                    </div>
+                    <div class="space-y-2.5">
+                        <input type="text" id="alan-work-title" placeholder="Work title (e.g., Sumpah Pemuda)" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
 
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="file" id="alan-work-file" accept="image/*,video/*" class="hidden">
-                        <label for="alan-work-file" class="flex-1 min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] hover:bg-[#282828] border border-dashed border-[#444444] hover:border-[#740A03] flex items-center justify-between gap-2 font-mono text-xs text-[#E5E5E5] cursor-pointer">
-                            <span id="alan-work-file-label" class="truncate">Upload image or video file (optional)</span>
-                            <i data-lucide="paperclip" class="w-3.5 h-3.5 text-[#E05246] shrink-0"></i>
-                        </label>
-                        <button type="submit" id="alan-submit-btn" class="min-h-[38px] px-5 py-2 rounded-lg btn-maroon font-mono text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0">
-                            Add Item
-                        </button>
+                        <div id="alan-link-input-wrap" class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="alan-work-link" placeholder="Paste Instagram / YouTube / Drive link..." class="flex-1 min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] border border-[#333333] focus:border-[#740A03] focus:outline-none font-mono text-xs text-white placeholder:text-[#8E8E8E]">
+                            <button type="submit" id="alan-submit-link-btn" class="min-h-[38px] px-5 py-2 rounded-lg btn-maroon font-mono text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0">
+                                Add Link
+                            </button>
+                        </div>
+
+                        <div id="alan-file-input-wrap" class="hidden flex-col sm:flex-row gap-2.5">
+                            <input type="file" id="alan-work-file" accept="image/*,video/*" multiple class="hidden">
+                            <label for="alan-work-file" class="flex-1 min-h-[38px] px-3 py-2 rounded-lg bg-[#1E1E1E] hover:bg-[#282828] border border-dashed border-[#444444] hover:border-[#740A03] flex items-center justify-between gap-2 font-mono text-xs text-[#E5E5E5] cursor-pointer">
+                                <span id="alan-work-file-label" class="truncate">Choose image or video files (can select more than 1)</span>
+                                <i data-lucide="images" class="w-3.5 h-3.5 text-[#E05246] shrink-0"></i>
+                            </label>
+                            <button type="submit" id="alan-submit-file-btn" class="min-h-[38px] px-5 py-2 rounded-lg btn-maroon font-mono text-xs font-bold uppercase tracking-wider cursor-pointer shrink-0">
+                                Upload Files
+                            </button>
+                        </div>
                     </div>
                 </form>
 
@@ -1084,7 +1403,7 @@
             </div>
 
             <div class="p-4 sm:p-6 space-y-5">
-                <div id="preview-stage" class="w-full min-h-[240px] sm:min-h-[380px] rounded-xl bg-[#0D0D0D] border border-[#262626] flex items-center justify-center overflow-hidden p-3 sm:p-4"></div>
+                <div id="preview-stage" class="w-full min-h-[240px] sm:min-h-[380px] rounded-xl bg-[#0D0D0D] border border-[#262626] flex flex-col items-center justify-center overflow-hidden p-3 sm:p-4 gap-3"></div>
 
                 <form id="work-item-edit-form" class="edit-only hidden p-4 rounded-xl bg-[#1A1A1A] border border-[#3A3A3A] space-y-3">
                     <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
@@ -1246,7 +1565,9 @@
         let activeFilter = 'all';
         let activeProjectId = null;
         let activeWorkIdx = 0;
-        let pendingAlanFile = null;
+        let activeSlideIdx = 0;
+        let alanInputMode = 'link';
+        let pendingAlanFiles = [];
         let pendingIndoFiles = [];
         let crudContext = null;
 
@@ -1385,14 +1706,18 @@
                 openLinkLbl: 'OPEN LINK',
                 deliverablesTitle: 'WORK ITEMS',
                 itemsCount: (n) => `${n} ${n === 1 ? 'ITEM' : 'ITEMS'}`,
-                alanFormTitle: '+ ADD WORK ITEM (FILE OR LINK)',
+                alanFormTitle: '+ ADD WORK ITEM (CHOOSE LINK OR IMAGES)',
+                modeLinkLbl: 'Link (IG / YT / Drive)',
+                modeFileLbl: 'Upload Images (Multi)',
                 catPicker: 'Categories (select one or more):',
                 toolsPicker: 'Tools used for this work:',
                 customToolsPh: 'Other tools (optional)',
                 alanTitlePh: 'Work title (e.g., Sumpah Pemuda)',
-                alanLinkPh: 'Instagram / YouTube / Drive link (optional)',
-                alanFileLbl: 'Upload image or video file (optional)',
-                alanSubmit: 'Add Item',
+                alanLinkPh: 'Paste Instagram / YouTube / Drive link...',
+                alanFileLbl: 'Choose image or video files (can select more than 1)',
+                alanFilesSelected: (n) => `${n} ${n === 1 ? 'file' : 'files'} selected`,
+                alanSubmitLink: 'Add Link',
+                alanSubmitFile: 'Upload Files',
                 indoFormTitle: '+ UPLOAD WORK IMAGES (MULTIPLE IMAGES ALLOWED)',
                 indoToolsPh: 'Tools used (e.g., adobe illustrator)',
                 indoFileLbl: 'Choose image files (can select multiple)',
@@ -1400,7 +1725,8 @@
                 indoSubmit: 'Upload Images',
                 emptyDeliverables: 'No work items added yet.',
                 needCat: 'Select at least one category.',
-                needInput: 'Add a link or upload an image/video file.',
+                needLinkInput: 'Please paste an Instagram / YouTube / Drive link.',
+                needFileInput: 'Please choose at least one image or video file.',
                 needIndoImg: 'Choose at least one image file first.',
                 needPlaceName: 'Enter a workplace name.',
                 needCardTitle: 'Enter a card title.',
@@ -1444,14 +1770,18 @@
                 openLinkLbl: 'OPEN LINK',
                 deliverablesTitle: 'DAFTAR HASIL KERJA',
                 itemsCount: (n) => `${n} ITEM`,
-                alanFormTitle: '+ TAMBAH HASIL KERJA (FILE ATAU LINK)',
+                alanFormTitle: '+ TAMBAH HASIL KERJA (PILIH LINK ATAU GAMBAR)',
+                modeLinkLbl: 'Link (IG / YT / Drive)',
+                modeFileLbl: 'Upload Gambar (Bisa Banyak)',
                 catPicker: 'Kategori (bisa pilih lebih dari 1):',
                 toolsPicker: 'Tools yang dipakai untuk hasil kerja ini:',
                 customToolsPh: 'Tools lainnya (opsional)',
                 alanTitlePh: 'Judul hasil kerja (mis. Sumpah Pemuda)',
-                alanLinkPh: 'Link Instagram / YouTube / Drive (opsional)',
-                alanFileLbl: 'Unggah file gambar atau video (opsional)',
-                alanSubmit: 'Tambah Item',
+                alanLinkPh: 'Tempel link Instagram / YouTube / Drive...',
+                alanFileLbl: 'Pilih file gambar atau video (bisa lebih dari 1)',
+                alanFilesSelected: (n) => `${n} file dipilih`,
+                alanSubmitLink: 'Tambah Link',
+                alanSubmitFile: 'Unggah File',
                 indoFormTitle: '+ UNGGAH GAMBAR HASIL KERJA (BISA BANYAK GAMBAR)',
                 indoToolsPh: 'Tools yang dipakai (mis. adobe illustrator)',
                 indoFileLbl: 'Pilih file gambar (bisa pilih banyak)',
@@ -1459,7 +1789,8 @@
                 indoSubmit: 'Unggah Gambar',
                 emptyDeliverables: 'Belum ada hasil kerja ditambahkan.',
                 needCat: 'Pilih minimal satu kategori.',
-                needInput: 'Isi tautan atau unggah file gambar/video.',
+                needLinkInput: 'Isi tautan Instagram / YouTube / Drive terlebih dahulu.',
+                needFileInput: 'Pilih minimal satu file gambar atau video.',
                 needIndoImg: 'Pilih minimal satu file gambar terlebih dahulu.',
                 needPlaceName: 'Isi nama tempat kerja terlebih dahulu.',
                 needCardTitle: 'Isi judul kartu terlebih dahulu.',
@@ -1483,27 +1814,27 @@
         let appState = cloneDefaults();
 
         function initGoldenRatioHeroParallax() {
-            const frame = document.getElementById('golden-frame');
+            const heroSection = document.getElementById('hero-blueprint');
             const wordmark = document.getElementById('portfolio-wordmark');
-            if (!frame || !wordmark) return;
+            if (!heroSection || !wordmark) return;
             if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            frame.addEventListener('pointermove', (e) => {
-                const rect = frame.getBoundingClientRect();
+            heroSection.addEventListener('pointermove', (e) => {
+                const rect = heroSection.getBoundingClientRect();
                 const nx = (e.clientX - rect.left) / rect.width - 0.5;
                 const ny = (e.clientY - rect.top) / rect.height - 0.5;
                 wordmark.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10).toFixed(1)}px, 0)`;
             }, { passive: true });
 
-            frame.addEventListener('pointerleave', () => {
+            heroSection.addEventListener('pointerleave', () => {
                 wordmark.style.transform = '';
             });
         }
 
         function scrambleHeroName(element, finalLines) {
             if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                element.innerHTML = finalLines.map(escapeHtml).join('<br>');
+                if (element) element.innerHTML = finalLines.map(escapeHtml).join('<br>');
                 return;
             }
             const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*';
@@ -1916,6 +2247,16 @@
             return 'w-full aspect-video max-h-[60vh] rounded-xl overflow-hidden bg-[#0D0D0D]';
         }
 
+        function getItemMediaList(item) {
+            if (Array.isArray(item.mediaFiles) && item.mediaFiles.length > 0) {
+                return item.mediaFiles;
+            }
+            if (item.mediaUrl) {
+                return [{ url: item.mediaUrl, type: item.mediaType || 'image' }];
+            }
+            return [];
+        }
+
         function renderHeaderAndFooter(runScramble = false) {
             const p = appState.profileData;
             const f = appState.footerData;
@@ -1991,6 +2332,43 @@
             }
         }
 
+        function setAlanInputMode(mode) {
+            alanInputMode = mode;
+            const linkBtn = document.getElementById('mode-link-btn');
+            const fileBtn = document.getElementById('mode-file-btn');
+            const linkWrap = document.getElementById('alan-link-input-wrap');
+            const fileWrap = document.getElementById('alan-file-input-wrap');
+
+            if (mode === 'link') {
+                linkBtn.className = 'px-3 py-1 rounded-md btn-maroon uppercase tracking-wider cursor-pointer transition-colors';
+                fileBtn.className = 'px-3 py-1 rounded-md text-[#B3B3B3] hover:text-white uppercase tracking-wider cursor-pointer transition-colors';
+                linkWrap.classList.remove('hidden');
+                linkWrap.classList.add('flex');
+                fileWrap.classList.add('hidden');
+                fileWrap.classList.remove('flex');
+            } else {
+                fileBtn.className = 'px-3 py-1 rounded-md btn-maroon uppercase tracking-wider cursor-pointer transition-colors';
+                linkBtn.className = 'px-3 py-1 rounded-md text-[#B3B3B3] hover:text-white uppercase tracking-wider cursor-pointer transition-colors';
+                fileWrap.classList.remove('hidden');
+                fileWrap.classList.add('flex');
+                linkWrap.classList.add('hidden');
+                linkWrap.classList.remove('flex');
+            }
+        }
+
+        document.getElementById('mode-link-btn').addEventListener('click', () => setAlanInputMode('link'));
+        document.getElementById('mode-file-btn').addEventListener('click', () => setAlanInputMode('file'));
+
+        function setTextIfExists(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function setPlaceholderIfExists(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.placeholder = text;
+        }
+
         function applyLanguage(lang, runScramble = false) {
             currentLang = lang;
             document.documentElement.lang = lang;
@@ -2003,40 +2381,48 @@
                 ? 'px-3 py-1 rounded-full btn-maroon cursor-pointer transition-colors'
                 : 'px-3 py-1 rounded-full text-primary hover:opacity-75 cursor-pointer transition-colors';
 
-            document.getElementById('ui-hero-scroll').textContent = t.scrollCue;
-            document.getElementById('lbl-edit-profile').textContent = t.editHeaderBio;
-            document.getElementById('profile-btn-label').textContent = t.profileBtn;
-            document.getElementById('ui-works-heading').textContent = t.worksHeading;
-            document.getElementById('ui-works-sub').textContent = t.worksSub;
-            document.getElementById('lbl-add-workplace').textContent = t.addWorkplace;
-            document.getElementById('lbl-edit-footer').textContent = t.editFooter;
-            document.getElementById('lbl-reset-all').textContent = t.resetAll;
+            setTextIfExists('ui-hero-scroll', t.scrollCue);
+            setTextIfExists('lbl-edit-profile', t.editHeaderBio);
+            setTextIfExists('profile-btn-label', t.profileBtn);
+            setTextIfExists('ui-works-heading', t.worksHeading);
+            setTextIfExists('ui-works-sub', t.worksSub);
+            setTextIfExists('lbl-add-workplace', t.addWorkplace);
+            setTextIfExists('lbl-edit-footer', t.editFooter);
+            setTextIfExists('lbl-reset-all', t.resetAll);
 
-            document.getElementById('lbl-change-banner').textContent = t.changeBanner;
-            document.getElementById('lbl-clear-banner').textContent = t.clearBanner;
-            document.getElementById('lbl-edit-card-info').textContent = t.editCardInfo;
-            document.getElementById('lbl-delete-card').textContent = t.deleteCard;
-            document.getElementById('lbl-edit-card-header').textContent = t.editCardHeader;
-            document.getElementById('lbl-deliverables-title').textContent = t.deliverablesTitle;
-            document.getElementById('lbl-alan-form-title').textContent = t.alanFormTitle;
-            document.getElementById('lbl-cat-picker').textContent = t.catPicker;
-            document.getElementById('lbl-tools-picker').textContent = t.toolsPicker;
-            document.getElementById('alan-custom-tools').placeholder = t.customToolsPh;
-            document.getElementById('alan-work-title').placeholder = t.alanTitlePh;
-            document.getElementById('alan-work-link').placeholder = t.alanLinkPh;
-            if (!pendingAlanFile) document.getElementById('alan-work-file-label').textContent = t.alanFileLbl;
-            document.getElementById('alan-submit-btn').textContent = t.alanSubmit;
+            setTextIfExists('lbl-change-banner', t.changeBanner);
+            setTextIfExists('lbl-clear-banner', t.clearBanner);
+            setTextIfExists('lbl-edit-card-info', t.editCardInfo);
+            setTextIfExists('lbl-delete-card', t.deleteCard);
+            setTextIfExists('lbl-edit-card-header', t.editCardHeader);
+            setTextIfExists('lbl-deliverables-title', t.deliverablesTitle);
+            setTextIfExists('lbl-alan-form-title', t.alanFormTitle);
+            setTextIfExists('mode-link-btn', t.modeLinkLbl);
+            setTextIfExists('mode-file-btn', t.modeFileLbl);
+            setTextIfExists('lbl-cat-picker', t.catPicker);
+            setTextIfExists('lbl-tools-picker', t.toolsPicker);
+            setPlaceholderIfExists('alan-custom-tools', t.customToolsPh);
+            setPlaceholderIfExists('alan-work-title', t.alanTitlePh);
+            setPlaceholderIfExists('alan-work-link', t.alanLinkPh);
 
-            document.getElementById('lbl-indo-form-title').textContent = t.indoFormTitle;
-            document.getElementById('indo-work-tools').placeholder = t.indoToolsPh;
-            if (pendingIndoFiles.length === 0) {
-                document.getElementById('indo-work-file-label').textContent = t.indoFileLbl;
+            if (pendingAlanFiles.length === 0) {
+                setTextIfExists('alan-work-file-label', t.alanFileLbl);
             } else {
-                document.getElementById('indo-work-file-label').textContent = t.indoFilesSelected(pendingIndoFiles.length);
+                setTextIfExists('alan-work-file-label', t.alanFilesSelected(pendingAlanFiles.length));
             }
-            document.getElementById('indo-submit-btn').textContent = t.indoSubmit;
-            document.getElementById('lbl-open-link').textContent = t.openLinkLbl;
-            document.getElementById('lbl-edit-work-item').textContent = t.editWorkItem;
+            setTextIfExists('alan-submit-link-btn', t.alanSubmitLink);
+            setTextIfExists('alan-submit-file-btn', t.alanSubmitFile);
+
+            setTextIfExists('lbl-indo-form-title', t.indoFormTitle);
+            setPlaceholderIfExists('indo-work-tools', t.indoToolsPh);
+            if (pendingIndoFiles.length === 0) {
+                setTextIfExists('indo-work-file-label', t.indoFileLbl);
+            } else {
+                setTextIfExists('indo-work-file-label', t.indoFilesSelected(pendingIndoFiles.length));
+            }
+            setTextIfExists('indo-submit-btn', t.indoSubmit);
+            setTextIfExists('lbl-open-link', t.openLinkLbl);
+            setTextIfExists('lbl-edit-work-item', t.editWorkItem);
 
             document.querySelectorAll('[data-cat-text]').forEach(el => {
                 const k = el.getAttribute('data-cat-text');
@@ -2360,17 +2746,6 @@
 
                 if (!key) { showToast(t.needPlaceName); return; }
 
-                if (mode === 'addWorkplace' || mode === 'editWorkplace') {
-                const key = document.getElementById('wf-key').value.trim();
-                const displayTitle = (document.getElementById('wf-title').value.trim() || key).toUpperCase();
-                const roleEn = document.getElementById('wf-role-en').value.trim();
-                const roleId = document.getElementById('wf-role-id').value.trim();
-                const period = document.getElementById('wf-period').value.trim() || '2025';
-                const sumEn = document.getElementById('wf-sum-en').value.trim();
-                const sumId = document.getElementById('wf-sum-id').value.trim();
-
-                if (!key) { showToast(t.needPlaceName); return; }
-
                 if (mode === 'addWorkplace') {
                     if (appState.workplaces.some(w => w.key.toLowerCase() === key.toLowerCase())) {
                         showToast('Workplace key already exists.');
@@ -2474,7 +2849,6 @@
                     showToast(t.updatedToast);
                 }
             }
-        }
         });
 
         document.getElementById('add-workplace-btn').addEventListener('click', () => openCrudModal('addWorkplace'));
@@ -2488,8 +2862,9 @@
 
         function resetModalForms() {
             projInfoForm.classList.add('hidden');
-            pendingAlanFile = null;
+            pendingAlanFiles = [];
             pendingIndoFiles = [];
+            setAlanInputMode('link');
             document.getElementById('alan-work-title').value = '';
             document.getElementById('alan-work-link').value = '';
             document.getElementById('alan-custom-tools').value = '';
@@ -2565,7 +2940,8 @@
                     const cats = Array.isArray(it.categories) ? it.categories : [];
                     const catText = cats.map(c => (CAT_LABELS[c] && CAT_LABELS[c][currentLang]) || c).join(' • ');
                     const toolsText = (it.tools || '').trim();
-                    const hasFile = Boolean(it.mediaUrl);
+                    const mediaList = getItemMediaList(it);
+                    const hasFile = mediaList.length > 0;
                     const hasLink = Boolean(normalizeUrl(it.url));
 
                     const row = document.createElement('div');
@@ -2576,11 +2952,11 @@
                     infoBtn.className = 'flex-1 min-w-0 text-left flex items-center gap-3 cursor-pointer';
                     infoBtn.onclick = () => openWorkPreviewModal(idx);
 
-                    const badgeChar = it.mediaType === 'video' ? '▶' : (hasFile ? 'IMG' : '↗');
+                    const badgeChar = it.mediaType === 'video' ? '▶' : (hasFile ? (mediaList.length > 1 ? `${mediaList.length}x` : 'IMG') : '↗');
                     const subLine = [
                         catText,
-                        hasFile ? (it.mediaType === 'video' ? 'Video' : 'Image') : '',
-                        hasLink ? 'Link' : '',
+                        hasFile ? (mediaList.length > 1 ? `${mediaList.length} Files` : (it.mediaType === 'video' ? 'Video' : 'Image')) : '',
+                        hasLink ? 'Instagram / Link' : '',
                         toolsText ? `${t.toolsPrefixInline}: ${toolsText}` : ''
                     ].filter(Boolean).join(' • ');
 
@@ -2602,8 +2978,11 @@
                         const removed = proj.items[idx];
                         proj.items.splice(idx, 1);
                         if (await saveAppState()) {
-                            if (removed && removed.mediaUrl) {
-                                await deleteFileFromStorageByUrl(removed.mediaUrl);
+                            if (removed) {
+                                const toDelete = getItemMediaList(removed);
+                                for (const m of toDelete) {
+                                    if (m.url) await deleteFileFromStorageByUrl(m.url);
+                                }
                             }
                             renderProjectModal();
                             showToast(t.deletedToast);
@@ -2676,7 +3055,9 @@
             if (await saveAppState()) {
                 if (target.banner) await deleteFileFromStorageByUrl(target.banner);
                 for (const it of (target.items || [])) {
-                    if (it.mediaUrl) await deleteFileFromStorageByUrl(it.mediaUrl);
+                    for (const m of getItemMediaList(it)) {
+                        if (m.url) await deleteFileFromStorageByUrl(m.url);
+                    }
                 }
                 closeProjectModal();
                 renderFilterBar();
@@ -2727,22 +3108,20 @@
         });
 
         document.getElementById('alan-work-file').addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) {
-                pendingAlanFile = null;
-                document.getElementById('alan-work-file-label').textContent = TEXT[currentLang].alanFileLbl;
-                return;
+            const files = Array.from(e.target.files || []);
+            const validFiles = [];
+            for (const f of files) {
+                const check = validateUploadFile(f, ['image/', 'video/']);
+                if (check.ok) {
+                    validFiles.push(f);
+                } else {
+                    showToast(`${f.name}: ${check.reason}`);
+                }
             }
-            const check = validateUploadFile(file, ['image/', 'video/']);
-            if (!check.ok) {
-                e.target.value = '';
-                pendingAlanFile = null;
-                document.getElementById('alan-work-file-label').textContent = TEXT[currentLang].alanFileLbl;
-                showToast(check.reason);
-                return;
-            }
-            pendingAlanFile = file;
-            document.getElementById('alan-work-file-label').textContent = file.name;
+            pendingAlanFiles = validFiles;
+            document.getElementById('alan-work-file-label').textContent = pendingAlanFiles.length > 0
+                ? TEXT[currentLang].alanFilesSelected(pendingAlanFiles.length)
+                : TEXT[currentLang].alanFileLbl;
         });
 
         function collectSelectedAlanTools() {
@@ -2762,44 +3141,68 @@
 
             const selectedCats = Array.from(document.querySelectorAll('.alan-cat-cb:checked')).map(cb => cb.value);
             const rawTitle = document.getElementById('alan-work-title').value.trim();
-            const rawLink = document.getElementById('alan-work-link').value.trim();
             const toolsUsed = collectSelectedAlanTools();
 
             if (selectedCats.length === 0) { showToast(t.needCat); return; }
-            if (!rawLink && !pendingAlanFile) { showToast(t.needInput); return; }
-
-            let mediaUrl = '';
-            let mediaType = '';
-
-            if (pendingAlanFile) {
-                showToast(t.uploadingToast);
-                try {
-                    mediaUrl = await uploadFileToStorage(pendingAlanFile, `works/${proj.id}`);
-                    mediaType = pendingAlanFile.type.startsWith('video/') ? 'video' : 'image';
-                } catch (err) {
-                    showToast(`Upload gagal: ${err.message || 'Error'}`);
-                    return;
-                }
-            }
-
-            const fallbackTitle = rawTitle
-                || (pendingAlanFile ? pendingAlanFile.name.replace(/\.[^.]+$/, '') : '')
-                || rawLink;
 
             proj.items = Array.isArray(proj.items) ? proj.items : [];
-            proj.items.push({
-                title: fallbackTitle,
-                categories: selectedCats,
-                tools: toolsUsed,
-                url: rawLink,
-                mediaUrl,
-                mediaType
-            });
 
-            if (await saveAppState()) {
-                resetModalForms();
-                renderProjectModal();
-                showToast(t.addedToast);
+            if (alanInputMode === 'link') {
+                const rawLink = document.getElementById('alan-work-link').value.trim();
+                if (!rawLink) { showToast(t.needLinkInput); return; }
+
+                const fallbackTitle = rawTitle || rawLink;
+                proj.items.push({
+                    title: fallbackTitle,
+                    categories: selectedCats,
+                    tools: toolsUsed,
+                    url: rawLink,
+                    mediaUrl: '',
+                    mediaType: '',
+                    mediaFiles: []
+                });
+
+                if (await saveAppState()) {
+                    resetModalForms();
+                    renderProjectModal();
+                    showToast(t.addedToast);
+                }
+            } else {
+                if (pendingAlanFiles.length === 0) { showToast(t.needFileInput); return; }
+
+                showToast(t.uploadingToast);
+                try {
+                    const uploadedList = [];
+                    for (const file of pendingAlanFiles) {
+                        const url = await uploadFileToStorage(file, `works/${proj.id}`);
+                        const type = file.type.startsWith('video/') ? 'video' : 'image';
+                        uploadedList.push({ url, type, name: file.name.replace(/\.[^.]+$/, '') });
+                    }
+
+                    const first = uploadedList[0];
+                    const fallbackTitle = rawTitle
+                        || (uploadedList.length > 1
+                            ? `${first.name} (+${uploadedList.length - 1})`
+                            : first.name);
+
+                    proj.items.push({
+                        title: fallbackTitle,
+                        categories: selectedCats,
+                        tools: toolsUsed,
+                        url: '',
+                        mediaUrl: first.url,
+                        mediaType: first.type,
+                        mediaFiles: uploadedList
+                    });
+
+                    if (await saveAppState()) {
+                        resetModalForms();
+                        renderProjectModal();
+                        showToast(t.addedToast);
+                    }
+                } catch (err) {
+                    showToast(`Upload gagal: ${err.message || 'Error'}`);
+                }
             }
         });
 
@@ -2842,7 +3245,8 @@
                         tools: toolsUsed,
                         url: '',
                         mediaUrl: publicUrl,
-                        mediaType: 'image'
+                        mediaType: 'image',
+                        mediaFiles: [{ url: publicUrl, type: 'image', name: cleanTitle }]
                     });
                 }
                 if (await saveAppState()) {
@@ -2865,6 +3269,7 @@
 
         function openWorkPreviewModal(itemIdx) {
             activeWorkIdx = itemIdx;
+            activeSlideIdx = 0;
             workItemEditForm.classList.add('hidden');
             renderWorkPreviewModal();
             workPreviewModal.classList.remove('hidden');
@@ -2913,17 +3318,40 @@
 
             const embedDesc = getEmbedDescriptor(item.url);
             const frameClass = resolveFrameClass(item, embedDesc);
+            const mediaList = getItemMediaList(item);
 
-            if (item.mediaUrl && item.mediaType === 'video') {
+            if (mediaList.length > 0) {
+                if (activeSlideIdx >= mediaList.length) activeSlideIdx = 0;
+                const activeMedia = mediaList[activeSlideIdx];
+
                 const frame = document.createElement('div');
-                frame.className = frameClass;
-                frame.innerHTML = `<video src="${escapeAttr(item.mediaUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
+                frame.className = `${frameClass} relative`;
+                if (activeMedia.type === 'video') {
+                    frame.innerHTML = `<video src="${escapeAttr(activeMedia.url)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
+                } else {
+                    frame.innerHTML = `<img src="${escapeAttr(activeMedia.url)}" alt="${escapeAttr(item.title || '')}" class="w-full h-full object-contain bg-[#0D0D0D]">`;
+                }
                 stage.appendChild(frame);
-            } else if (item.mediaUrl) {
-                const frame = document.createElement('div');
-                frame.className = frameClass;
-                frame.innerHTML = `<img src="${escapeAttr(item.mediaUrl)}" alt="${escapeAttr(item.title || '')}" class="w-full h-full object-contain bg-[#0D0D0D]">`;
-                stage.appendChild(frame);
+
+                if (mediaList.length > 1) {
+                    const navBar = document.createElement('div');
+                    navBar.className = 'flex items-center justify-center gap-3 pt-1';
+                    navBar.innerHTML = `
+                        <button type="button" id="slide-prev-btn" class="px-3 py-1 rounded-lg bg-[#1F1F1F] hover:bg-[#740A03] text-white border border-[#383838] font-mono text-[11px] font-bold cursor-pointer">← PREV</button>
+                        <span class="font-mono text-xs text-[#D4D4D4] font-bold">${activeSlideIdx + 1} / ${mediaList.length}</span>
+                        <button type="button" id="slide-next-btn" class="px-3 py-1 rounded-lg bg-[#1F1F1F] hover:bg-[#740A03] text-white border border-[#383838] font-mono text-[11px] font-bold cursor-pointer">NEXT →</button>
+                    `;
+                    stage.appendChild(navBar);
+
+                    navBar.querySelector('#slide-prev-btn').onclick = () => {
+                        activeSlideIdx = (activeSlideIdx - 1 + mediaList.length) % mediaList.length;
+                        renderWorkPreviewModal();
+                    };
+                    navBar.querySelector('#slide-next-btn').onclick = () => {
+                        activeSlideIdx = (activeSlideIdx + 1) % mediaList.length;
+                        renderWorkPreviewModal();
+                    };
+                }
             } else if (embedDesc && embedDesc.kind === 'iframe') {
                 const frame = document.createElement('div');
                 frame.className = frameClass;
