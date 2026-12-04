@@ -1445,7 +1445,7 @@
                 </div>
 
                 <!-- Form dengan pilihan Mode Input (Link vs Upload Gambar/Video Multi-File) -->
-                <form id="alan-add-form" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3.5">
+                <form id="alan-add-form" autocomplete="off" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div id="lbl-alan-form-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
                             + ADD WORK ITEM (CHOOSE LINK OR IMAGES)
@@ -1532,7 +1532,7 @@
                     </div>
                 </form>
 
-                <form id="indo-add-form" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3">
+                <form id="indo-add-form" autocomplete="off" class="edit-only hidden pt-4 border-t border-[#2E2E2E] space-y-3">
                     <div id="lbl-indo-form-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E05246]">
                         + UPLOAD WORK IMAGES (MULTIPLE IMAGES ALLOWED)
                     </div>
@@ -2293,15 +2293,45 @@
 
         const authModal = document.getElementById('auth-modal');
 
+        let isHandlingPopState = false;
+
+        function pushModalHistory(modalName) {
+            if (!isHandlingPopState) {
+                history.pushState({ modal: modalName }, '');
+            }
+        }
+
+        function popModalHistoryIfNeeded() {
+            if (!isHandlingPopState && history.state && history.state.modal) {
+                history.back();
+            }
+        }
+
+        window.addEventListener('popstate', () => {
+            isHandlingPopState = true;
+            if (!authModal.classList.contains('hidden')) {
+                closeAuthModal(true);
+            } else if (!crudModal.classList.contains('hidden')) {
+                closeCrudModal(true);
+            } else if (!workPreviewModal.classList.contains('hidden')) {
+                closeWorkPreviewModal(true);
+            } else if (!projModal.classList.contains('hidden')) {
+                closeProjectModal(true);
+            }
+            isHandlingPopState = false;
+        });
+
         function openAuthModal() {
             authModal.classList.remove('hidden');
             authModal.classList.add('flex');
+            pushModalHistory('auth');
             refreshIcons();
         }
-
-        function closeAuthModal() {
+        function closeAuthModal(fromPopState = false) {
+            if (authModal.classList.contains('hidden')) return;
             authModal.classList.add('hidden');
             authModal.classList.remove('flex');
+            if (!fromPopState) popModalHistoryIfNeeded();
         }
 
         document.getElementById('editor-auth-btn').addEventListener('click', () => {
@@ -2888,10 +2918,12 @@
             refreshIcons();
         }
 
-        function closeCrudModal() {
+        function closeCrudModal(fromPopState = false) {
+            if (crudModal.classList.contains('hidden')) return;
             crudModal.classList.add('hidden');
             crudModal.classList.remove('flex');
             crudContext = null;
+            if (!fromPopState) popModalHistoryIfNeeded();
         }
 
         document.getElementById('close-crud-modal').addEventListener('click', closeCrudModal);
@@ -3053,13 +3085,15 @@
             renderProjectModal();
             projModal.classList.remove('hidden');
             projModal.classList.add('flex');
+            pushModalHistory('project');
             refreshIcons();
         }
-
-        function closeProjectModal() {
+        function closeProjectModal(fromPopState = false) {
+            if (projModal.classList.contains('hidden')) return;
             projModal.classList.add('hidden');
             projModal.classList.remove('flex');
             activeProjectId = null;
+            if (!fromPopState) popModalHistoryIfNeeded();
         }
 
         function renderProjectModal() {
@@ -3444,7 +3478,15 @@
             renderWorkPreviewModal();
             workPreviewModal.classList.remove('hidden');
             workPreviewModal.classList.add('flex');
+            pushModalHistory('preview');
             refreshIcons();
+        }
+        function closeWorkPreviewModal(fromPopState = false) {
+            if (workPreviewModal.classList.contains('hidden')) return;
+            document.getElementById('preview-stage').innerHTML = '';
+            workPreviewModal.classList.add('hidden');
+            workPreviewModal.classList.remove('flex');
+            if (!fromPopState) popModalHistoryIfNeeded();
         }
 
         function renderWorkPreviewModal() {
@@ -3634,6 +3676,80 @@
             applyLanguage(currentLang, true);
             await initAuthSession();
         })();
+
+        function setupFileDropZone(dropZoneEl, inputEl) {
+            if (!dropZoneEl || !inputEl) return;
+
+            ['dragenter', 'dragover'].forEach(evtName => {
+                dropZoneEl.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZoneEl.classList.add('border-[#C92A1E]', 'bg-[#282828]');
+                });
+            });
+
+            ['dragleave', 'drop'].forEach(evtName => {
+                dropZoneEl.addEventListener(evtName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropZoneEl.classList.remove('border-[#C92A1E]', 'bg-[#282828]');
+                });
+            });
+
+            dropZoneEl.addEventListener('drop', (e) => {
+                const droppedFiles = e.dataTransfer && e.dataTransfer.files;
+                if (!droppedFiles || droppedFiles.length === 0) return;
+
+                const dt = new DataTransfer();
+                Array.from(droppedFiles).forEach(f => dt.items.add(f));
+                inputEl.files = dt.files;
+                inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
+
+        setupFileDropZone(
+            document.querySelector('label[for="alan-work-file"]'),
+            document.getElementById('alan-work-file')
+        );
+        setupFileDropZone(
+            document.querySelector('label[for="indo-work-file"]'),
+            document.getElementById('indo-work-file')
+        );
+
+        function disableAllTextAutofill(root = document) {
+            root.querySelectorAll('form').forEach(form => {
+                form.setAttribute('autocomplete', 'off');
+            });
+            root.querySelectorAll('input[type="text"]').forEach(input => {
+                input.setAttribute('autocomplete', 'off');
+                input.setAttribute('autocorrect', 'off');
+                input.setAttribute('autocapitalize', 'off');
+                input.setAttribute('spellcheck', 'false');
+            });
+        }
+
+        // Terapkan ke semua form & input saat halaman dimuat
+        disableAllTextAutofill();
+
+        // Terapkan otomatis ke form dinamis yang baru muncul (CRUD, Edit Card, dll.)
+        const autofillObserver = new MutationObserver((mutations) => {
+            mutations.forEach(m => {
+                m.addedNodes.forEach(node => {
+                    if (node.nodeType === 1) {
+                        disableAllTextAutofill(node);
+                    }
+                });
+            });
+        });
+        autofillObserver.observe(document.body, { childList: true, subtree: true });
+
+        // Pengaman ekstra di Chrome/Edge saat kolom diklik/fokus
+        document.addEventListener('focusin', (e) => {
+            if (e.target && e.target.matches('input[type="text"]')) {
+                e.target.setAttribute('autocomplete', 'new-password');
+            }
+        });
+
     </script>
 </body>
 </html>
