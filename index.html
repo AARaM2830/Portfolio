@@ -3710,61 +3710,67 @@
             document.getElementById('indo-work-file')
         );
 
-        function disableAllTextAutofill(root = document) {
+        function convertTextInputsToSingleLineTextarea(root = document) {
             root.querySelectorAll('form').forEach(form => {
                 form.setAttribute('autocomplete', 'off');
             });
 
             root.querySelectorAll('input[type="text"]').forEach(input => {
-                input.setAttribute('autocomplete', 'one-time-code');
-                input.setAttribute('autocorrect', 'off');
-                input.setAttribute('autocapitalize', 'off');
-                input.setAttribute('spellcheck', 'false');
-                input.setAttribute('aria-autocomplete', 'none');
-                // Kunci trik Chrome: kunci sementara sampai benar-benar diklik
-                input.setAttribute('readonly', 'readonly');
+                const ta = document.createElement('textarea');
+                ta.rows = 1;
+                ta.wrap = 'off';
+
+                // Salin semua atribut (id, class, placeholder, value, dll.) kecuali type
+                for (const attr of Array.from(input.attributes)) {
+                    if (attr.name !== 'type') {
+                        ta.setAttribute(attr.name, attr.value);
+                    }
+                }
+                ta.value = input.value;
+                ta.style.overflowX = 'auto';
+                ta.style.overflowY = 'hidden';
+                ta.style.whiteSpace = 'nowrap';
+
+                // Tekan Enter tetap submit form seperti input biasa (bukan baris baru)
+                ta.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const form = ta.closest('form');
+                        if (form) {
+                            if (typeof form.requestSubmit === 'function') {
+                                form.requestSubmit();
+                            } else {
+                                form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+                            }
+                        }
+                    }
+                });
+
+                // Cegah newline jika paste teks multi-baris
+                ta.addEventListener('input', () => {
+                    if (ta.value.includes('\n') || ta.value.includes('\r')) {
+                        const pos = ta.selectionStart;
+                        ta.value = ta.value.replace(/[\r\n]+/g, ' ');
+                        ta.setSelectionRange(pos, pos);
+                    }
+                });
+
+                input.replaceWith(ta);
             });
         }
 
-        disableAllTextAutofill();
+        convertTextInputsToSingleLineTextarea();
 
-        const autofillObserver = new MutationObserver((mutations) => {
+        const noAutofillObserver = new MutationObserver((mutations) => {
             mutations.forEach(m => {
                 m.addedNodes.forEach(node => {
                     if (node.nodeType === 1) {
-                        disableAllTextAutofill(node);
+                        convertTextInputsToSingleLineTextarea(node);
                     }
                 });
             });
         });
-        autofillObserver.observe(document.body, { childList: true, subtree: true });
-
-        // Buka readonly tepat saat diklik/fokus & acak atribut name agar Chrome tidak mengenali riwayatnya
-        document.addEventListener('pointerdown', (e) => {
-            const inp = e.target && e.target.closest('input[type="text"]');
-            if (inp) {
-                inp.removeAttribute('readonly');
-                inp.setAttribute('name', 'no_af_' + Math.random().toString(36).slice(2));
-            }
-        });
-
-        document.addEventListener('focusin', (e) => {
-            const inp = e.target && e.target.closest('input[type="text"]');
-            if (inp) {
-                inp.removeAttribute('readonly');
-                inp.setAttribute('autocomplete', 'one-time-code');
-                if (!inp.getAttribute('name')) {
-                    inp.setAttribute('name', 'no_af_' + Math.random().toString(36).slice(2));
-                }
-            }
-        });
-
-        document.addEventListener('focusout', (e) => {
-            const inp = e.target && e.target.closest('input[type="text"]');
-            if (inp) {
-                inp.setAttribute('readonly', 'readonly');
-            }
-        });
+        noAutofillObserver.observe(document.body, { childList: true, subtree: true });
 
     </script>
 </body>
