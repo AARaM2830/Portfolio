@@ -740,6 +740,24 @@
         body.light-theme * {
             scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
         }
+
+        /* Tulisan PORTFOLIO diperbesar maksimal di Mobile */
+        @media (max-width: 767px) {
+            .portfolio-wordmark {
+                font-size: clamp(3.35rem, 14.5vw, 5.2rem);
+                letter-spacing: -0.035em;
+                line-height: 0.95;
+            }
+        }
+
+        /* Tablet Potret */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .portfolio-wordmark {
+                font-size: clamp(4.8rem, 12.2vw, 6.4rem);
+                letter-spacing: -0.03em;
+                line-height: 0.95;
+            }
+        }
     </style>
 </head>
 <body class="clean-mode min-h-screen flex flex-col selection:bg-[#740A03] selection:text-white">
@@ -762,7 +780,11 @@
 
         <!-- Layer 1: Background SVG Ornaments + Luminous Golden Ratio Grid -->
         <div id="golden-frame" class="golden-canvas-frame !absolute inset-0 m-auto w-full h-full flex items-center justify-center pointer-events-none" style="max-width: 1560px; padding: 0;">
-            <svg class="golden-svg-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+
+            <!-- ===================================================================== -->
+            <!-- A. VERSI DESKTOP / LANDSCAPE (Layar >= 1024px)                        -->
+            <!-- ===================================================================== -->
+            <svg class="golden-svg-overlay hidden lg:block" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
 
                 <!-- 1. LOGO DESIGN CONSTRUCTION CIRCLES (Pojok Kiri Atas) -->
                 <g transform="translate(24, 34) scale(1.25)">
@@ -886,7 +908,7 @@
                     <text x="32" y="218" class="dv-note">Lighting &amp; Shadow Study</text>
                 </g>
 
-                <!-- 8. FONT DESIGN CONSTRUCTION ANATOMY 'Ag' — HIGH-CONTRAST SERIF SKETCH (Pojok Kanan Bawah) -->
+                <!-- 8. FONT DESIGN CONSTRUCTION ANATOMY 'Ag' (Pojok Kanan Bawah) -->
                 <g transform="translate(1445, 725) scale(1.24)">
                     <line x1="-18" y1="28" x2="310" y2="28" class="dv-line-soft" />
                     <line x1="-18" y1="86" x2="310" y2="86" class="dv-line-red sketch-loop-2" />
@@ -916,7 +938,7 @@
                     <text x="135" y="282" class="dv-note">Serif Typeface Construction Anatomy</text>
                 </g>
 
-                <!-- ================= LUMINOUS CENTRAL GOLDEN RATIO GRID (Tahap 2: Muncul setelah ornamen) ================= -->
+                <!-- LUMINOUS CENTRAL GOLDEN RATIO GRID (Desktop) -->
                 <g transform="translate(360, 182)">
                     <rect x="0" y="0" width="1200" height="630" class="bp-stroke-strong bp-grid-draw" />
                     <line x1="630" y1="0" x2="630" y2="630" class="bp-stroke-strong bp-grid-draw" />
@@ -965,7 +987,7 @@
                     </g>
                 </g>
 
-                <!-- ================= SEJAJAR PERSIS DENGAN GARIS BINGKAI MERAH ================= -->
+                <!-- Badge Kanan Atas Bingkai -->
                 <g transform="translate(1560, 146)" class="hero-badge-fade">
                     <rect x="-204" y="-22" width="204" height="30" rx="4" fill="var(--bg-page)" stroke="var(--border-subtle)" stroke-width="1" />
                     <text x="-102" y="-3" text-anchor="middle" class="dv-note" style="font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.2em; fill: var(--text-muted);">
@@ -984,14 +1006,162 @@
                     </text>
                 </g>
             </svg>
+
+            <!-- ===================================================================== -->
+            <!-- B. VERSI MOBILE & TABLET POTRET (Golden Ratio Full-Screen 840 × 1360)  -->
+            <!-- ===================================================================== -->
+            <svg class="golden-svg-overlay block lg:hidden w-full h-full" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+
+                <!-- 1. LOGO CONSTRUCTION CIRCLES (Kiri Atas di dalam area atas) -->
+                <g transform="translate(56, 138) scale(0.88)">
+                    <circle cx="96" cy="96" r="78" class="dv-line sketch-loop-1" />
+                    <circle cx="152" cy="78" r="48" class="dv-line sketch-loop-2" />
+                    <circle cx="144" cy="144" r="34" class="dv-line-red sketch-loop-1" />
+                    <circle cx="96" cy="174" r="64" class="dv-line sketch-loop-3" />
+                    <line x1="12" y1="96" x2="215" y2="96" class="dv-line-soft" />
+                    <line x1="96" y1="10" x2="96" y2="250" class="dv-line-soft" />
+                    <text x="10" y="-8" class="dv-note" style="font-size: 13px;">Logo Construction • φ</text>
+                </g>
+
+                <!-- 2. MODULAR GRID STUDY (Tengah Atas) -->
+                <g transform="translate(366, 152) scale(0.9)">
+                    <rect x="0" y="0" width="168" height="104" class="dv-line sketch-loop-2" />
+                    <rect x="10" y="10" width="44" height="84" class="dv-line-soft sketch-hatch" />
+                    <rect x="62" y="10" width="44" height="38" class="dv-line-soft" />
+                    <rect x="62" y="56" width="44" height="38" class="dv-line-soft sketch-hatch" />
+                    <rect x="114" y="10" width="44" height="84" class="dv-line-soft" />
+                    <line x1="0" y1="114" x2="168" y2="114" class="dv-line-red" />
+                    <text x="8" y="-10" class="dv-note" style="font-size: 13px;">Modular Grid</text>
+                </g>
+
+                <!-- 3. CHROMATIC WHEEL (Kanan Atas) -->
+                <g transform="translate(730, 205) scale(0.85)">
+                    <circle cx="0" cy="0" r="118" class="dv-line sketch-loop-1" />
+                    <circle cx="0" cy="0" r="88" class="dv-line sketch-loop-2" />
+                    <circle cx="0" cy="0" r="56" class="dv-line-red sketch-loop-3" />
+                    <circle cx="0" cy="0" r="24" class="dv-line-soft" />
+                    <line x1="-126" y1="0" x2="126" y2="0" class="dv-line-soft" />
+                    <line x1="0" y1="-126" x2="0" y2="126" class="dv-line-soft" />
+                    <line x1="-89" y1="-89" x2="89" y2="89" class="dv-line-soft" />
+                    <line x1="-89" y1="89" x2="89" y2="-89" class="dv-line-soft" />
+                    <polygon points="0,-88 76,44 -76,44" class="dv-line-red sketch-loop-1" />
+                    <text x="-105" y="-132" class="dv-note" style="font-size: 13px;">Chromatic Wheel</text>
+                </g>
+
+                <!-- ================= LUMINOUS VERTICAL GOLDEN RATIO GRID (840 × 1360 @ X:30, Y:115) ================= -->
+                <g transform="translate(30, 115)">
+                    <!-- Bingkai Utama Vertikal Sebesar Layar (840 : 1360 = 1 : 1.619) -->
+                    <rect x="0" y="0" width="840" height="1360" class="bp-stroke-strong bp-grid-draw" />
+
+                    <!-- Subdivisi Fibonacci Vertikal -->
+                    <!-- 1. Pemisah persegi atas (840x840) & bawah (840x520) -->
+                    <line x1="0" y1="840" x2="840" y2="840" class="bp-stroke-strong bp-grid-draw" />
+                    <!-- 2. Pemisah persegi kanan bawah (520x520) & kiri bawah (320x520) -->
+                    <line x1="320" y1="840" x2="320" y2="1360" class="bp-stroke-strong bp-grid-draw" />
+                    <!-- 3. Pemisah persegi kiri bawah (320x320) & atasnya (320x200) -->
+                    <line x1="0" y1="1040" x2="320" y2="1040" class="bp-stroke-strong bp-grid-draw" />
+                    <!-- 4. Pemisah (200x200) & (120x200) -->
+                    <line x1="200" y1="840" x2="200" y2="1040" class="bp-stroke-strong bp-grid-draw" />
+                    <!-- 5. Pemisah (120x120) & (120x80) -->
+                    <line x1="200" y1="960" x2="320" y2="960" class="bp-stroke-strong bp-grid-draw" />
+                    <!-- 6. Pemisah (80x80) -->
+                    <line x1="240" y1="840" x2="240" y2="960" class="bp-stroke-strong bp-grid-draw" />
+
+                    <!-- Rule of Thirds & Center Axis -->
+                    <line x1="280" y1="0" x2="280" y2="1360" class="bp-stroke" />
+                    <line x1="560" y1="0" x2="560" y2="1360" class="bp-stroke" />
+                    <line x1="0" y1="420" x2="840" y2="420" class="bp-stroke" />
+                    <line x1="0" y1="1100" x2="840" y2="1100" class="bp-stroke" />
+
+                    <!-- Garis Diagonal Konstruksi -->
+                    <line x1="0" y1="0" x2="840" y2="840" class="bp-stroke" />
+                    <line x1="0" y1="0" x2="840" y2="1360" class="bp-stroke" />
+                    <line x1="320" y1="840" x2="840" y2="1360" class="bp-stroke" />
+                    <line x1="320" y1="840" x2="0" y2="1040" class="bp-stroke" />
+
+                    <!-- Lingkaran Proporsi Emas -->
+                    <circle cx="420" cy="420" r="420" class="bp-stroke" />
+                    <circle cx="580" cy="1100" r="260" class="bp-stroke" />
+                    <circle cx="160" cy="1200" r="160" class="bp-stroke" />
+                    <circle cx="100" cy="940" r="100" class="bp-stroke" />
+                    <circle cx="260" cy="900" r="60" class="bp-stroke" />
+                    <circle cx="280" cy="1000" r="40" class="bp-stroke" />
+
+                    <!-- Golden Spiral Vertikal -->
+                    <path class="bp-spiral-path"
+                        d="M 0,840
+                           A 840,840 0 0,1 840,840
+                           A 520,520 0 0,1 320,1360
+                           A 320,320 0 0,1 0,1040
+                           A 200,200 0 0,1 200,840
+                           A 120,120 0 0,1 320,960
+                           A 80,80 0 0,1 240,1040" />
+
+                    <!-- Label Dimensi Vertikal -->
+                    <text x="420" y="-12" text-anchor="middle" class="bp-label" style="font-size: 13px;">840 × 1360 PX • φ 1.618</text>
+                    <text x="16" y="420" text-anchor="middle" transform="rotate(-90 16 420)" class="bp-label" style="font-size: 12px;">61.8%</text>
+                    <text x="16" y="1100" text-anchor="middle" transform="rotate(-90 16 1100)" class="bp-label" style="font-size: 12px;">38.2%</text>
+
+                    <!-- Crosshair di 4 Sudut Bingkai -->
+                    <g class="bp-stroke-strong bp-crosshair-draw">
+                        <line x1="-14" y1="0" x2="14" y2="0" /><line x1="0" y1="-14" x2="0" y2="14" />
+                        <line x1="826" y1="0" x2="854" y2="0" /><line x1="840" y1="-14" x2="840" y2="14" />
+                        <line x1="-14" y1="1360" x2="14" y2="1360" /><line x1="0" y1="1346" x2="0" y2="1374" />
+                        <line x1="826" y1="1360" x2="854" y2="1360" /><line x1="840" y1="1346" x2="840" y2="1374" />
+                    </g>
+                </g>
+
+                <!-- 4. PERSPECTIVE & VANISHING POINT (Kiri Bawah) -->
+                <g transform="translate(55, 1305) scale(0.88)">
+                    <line x1="0" y1="74" x2="255" y2="74" class="dv-line-red" />
+                    <circle cx="18" cy="74" r="3" class="dv-line-red" />
+                    <line x1="18" y1="74" x2="235" y2="8" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="42" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="112" class="dv-line-soft sketch-ray" />
+                    <line x1="18" y1="74" x2="235" y2="152" class="dv-line-soft sketch-ray" />
+                    <polygon points="122,42 186,24 186,96 122,86" class="dv-line sketch-loop-1" />
+                    <polygon points="186,24 224,38 224,104 186,96" class="dv-line sketch-loop-2" />
+                    <text x="6" y="-8" class="dv-note" style="font-size: 13px;">Perspective Grid</text>
+                </g>
+
+                <!-- 5. SERIF TYPEFACE ANATOMY 'Ag' (Kanan Bawah) -->
+                <g transform="translate(565, 1225) scale(0.85)">
+                    <line x1="-18" y1="28" x2="310" y2="28" class="dv-line-soft" />
+                    <line x1="-18" y1="86" x2="310" y2="86" class="dv-line-red sketch-loop-2" />
+                    <line x1="-18" y1="184" x2="310" y2="184" class="dv-line-red sketch-loop-1" />
+                    <line x1="-18" y1="242" x2="310" y2="242" class="dv-line-soft" />
+                    <path d="M 73,28 L 89,28 L 142,178 Q 145,182 153,182 L 153,184 L 111,184 L 111,182 Q 120,182 118,176 L 105,138 L 49,138 L 36,176 Q 34,182 44,182 L 44,184 L 12,184 L 12,182 Q 21,182 24,176 L 75,34 Q 76,30 68,30 Z" class="dv-line sketch-loop-1" />
+                    <polygon points="77,54 52,130 102,130" class="dv-line" />
+                    <circle cx="28" cy="176" r="8" class="dv-line-red" />
+                    <circle cx="132" cy="176" r="8" class="dv-line-red" />
+                    <ellipse cx="212" cy="116" rx="36" ry="30" class="dv-line sketch-loop-2" />
+                    <ellipse cx="212" cy="116" rx="20" ry="22" class="dv-line-soft" />
+                    <path d="M 244,98 Q 254,84 265,86" class="dv-line sketch-loop-1" />
+                    <circle cx="266" cy="87" r="4.5" class="dv-line-red" />
+                    <path d="M 188,140 Q 174,154 182,166 Q 190,174 222,175 Q 256,176 258,205 Q 260,242 212,242 Q 168,242 168,210 Q 168,186 192,176" class="dv-line sketch-loop-1" />
+                    <ellipse cx="213" cy="209" rx="31" ry="23" class="dv-line sketch-loop-3" />
+                    <text x="65" y="272" class="dv-note" style="font-size: 14px;">Serif Anatomy</text>
+                </g>
+
+                <!-- Indikator SCROLL DOWN & Koordinat (Tengah Bawah di dalam bingkai) -->
+                <g transform="translate(450, 1525)" class="hero-badge-fade">
+                    <rect x="-155" y="-18" width="310" height="46" rx="6" fill="var(--bg-page)" stroke="var(--border-subtle)" stroke-width="1" />
+                    <text x="0" y="2" text-anchor="middle" style="font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.2em; fill: var(--text-primary);">
+                        SCROLL DOWN <tspan style="fill: var(--maroon-text);">↓</tspan>
+                    </text>
+                    <text x="0" y="21" text-anchor="middle" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; fill: var(--text-muted);">
+                        ID // 06°29'S 106°51'E • φ 1.618
+                    </text>
+                </g>
+            </svg>
         </div>
 
-        <!-- Layer 2: Wordmark PORTFOLIO + Subjudul GRAPHIC DESIGN dengan Background Badge -->
-        <div class="relative z-[4] flex flex-col items-center justify-center text-center pointer-events-auto">
+        <!-- Layer 2: Wordmark PORTFOLIO + Subjudul GRAPHIC DESIGN -->
+        <div class="relative z-[4] -mt-24 lg:mt-0 flex flex-col items-center justify-center text-center pointer-events-auto">
             <h1 id="portfolio-wordmark" class="portfolio-wordmark" aria-label="PORTFOLIO">
                 <span class="glyph glyph-serif" style="--idx:0">P</span><span class="glyph glyph-serif glyph-phi-ring" style="--idx:1">O</span><span class="glyph glyph-italic" style="--idx:2">R</span><span class="glyph glyph-syncopate" style="--idx:3">T</span><span class="glyph glyph-serif" style="--idx:4">F</span><span class="glyph glyph-italic" style="--idx:5">O</span><span class="glyph glyph-serif" style="--idx:6">L</span><span class="glyph glyph-syncopate" style="--idx:7">I</span><span class="glyph glyph-serif" style="--idx:8">O</span>
             </h1>
-            <p class="hero-badge-fade mt-3 sm:mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-page/90 backdrop-blur-sm border border-subtle shadow-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.42em] text-primary">
+            <p class="hero-badge-fade hero-subtitle-badge mt-3.5 sm:mt-4 inline-flex items-center px-4 py-1.5 rounded-full bg-page/90 backdrop-blur-sm border border-subtle shadow-md font-mono text-xs font-bold uppercase tracking-[0.38em] sm:tracking-[0.42em] text-primary">
                 GRAPHIC DESIGN
             </p>
         </div>
