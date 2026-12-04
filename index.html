@@ -5,11 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#111111">
     <title>Ahmad Aqil Raisal Mujaddid — Portfolio</title>
+
+    <!-- Open Graph & LinkedIn Thumbnail Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ahmad Aqil Raisal Mujaddid — Portfolio">
+    <meta property="og:description" content="Multimedia Engineering Technology & Graphic Designer Portfolio (2021–2026) — Built with Golden Ratio Blueprint.">
+    <meta property="og:image" content="./og-thumbnail.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ahmad Aqil Raisal Mujaddid — Portfolio">
+    <meta name="twitter:description" content="Multimedia Engineering Technology & Graphic Designer Portfolio (2021–2026).">
+    <meta name="twitter:image" content="./og-thumbnail.png">
+
     <link rel="icon" type="image/png" href="A.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:wght@400;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./config.js"></script>
@@ -19,6 +32,7 @@
                 extend: {
                     fontFamily: {
                         display: ['Syncopate', 'sans-serif'],
+                        serifDisplay: ['Playfair Display', 'Cormorant Garamond', 'serif'],
                         sans: ['Space Mono', 'monospace'],
                         mono: ['Space Mono', 'monospace'],
                     }
@@ -38,6 +52,9 @@
             --maroon: #740A03;
             --maroon-hover: #560601;
             --maroon-text: #C92A1E;
+            --blueprint-line: rgba(201, 42, 30, 0.34);
+            --blueprint-line-strong: rgba(201, 42, 30, 0.68);
+            --cream-ink: #F2EFE9;
             --hover-scrim: rgba(17, 17, 17, 0.80);
             --hover-text: #FFFFFF;
             --hover-subtext: #E5E5E5;
@@ -57,12 +74,19 @@
             --maroon: #740A03;
             --maroon-hover: #560601;
             --maroon-text: #740A03;
+            --blueprint-line: rgba(116, 10, 3, 0.24);
+            --blueprint-line-strong: rgba(116, 10, 3, 0.58);
+            --cream-ink: #111111;
             --hover-scrim: rgba(246, 244, 239, 0.90);
             --hover-text: #000000;
             --hover-subtext: #2B2B2B;
             --grid-line: rgba(0, 0, 0, 0.04);
             --crosshair-color: rgba(116, 10, 3, 0.35);
             --spotlight-color: rgba(116, 10, 3, 0.09);
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -79,6 +103,168 @@
             resize: none !important;
         }
 
+        /* ================= GOLDEN RATIO HERO BLUEPRINT ================= */
+        .hero-blueprint-section {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .golden-canvas-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1240px;
+            aspect-ratio: 16 / 9;
+            min-height: 440px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 640px) {
+            .golden-canvas-frame {
+                aspect-ratio: auto;
+                min-height: 76svh;
+            }
+        }
+
+        .golden-svg-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+        }
+
+        .bp-stroke {
+            stroke: var(--blueprint-line);
+            stroke-width: 1;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .bp-stroke-strong {
+            stroke: var(--blueprint-line-strong);
+            stroke-width: 1.25;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .bp-spiral-path {
+            stroke: var(--blueprint-line-strong);
+            stroke-width: 1.45;
+            fill: none;
+            vector-effect: non-scaling-stroke;
+            stroke-dasharray: 2400;
+            stroke-dashoffset: 2400;
+            animation: drawGoldenSpiral 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        .bp-grid-draw {
+            stroke-dasharray: 1400;
+            stroke-dashoffset: 1400;
+            animation: drawGoldenSpiral 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes drawGoldenSpiral {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .bp-label {
+            fill: var(--maroon-text);
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+        }
+
+        .portfolio-wordmark {
+            position: relative;
+            z-index: 4;
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: nowrap;
+            color: var(--cream-ink);
+            font-size: clamp(2.85rem, 10.6vw, 8.8rem);
+            line-height: 0.92;
+            letter-spacing: -0.025em;
+            user-select: none;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .portfolio-wordmark .glyph {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(28px);
+            animation: glyphRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: calc(var(--idx) * 55ms + 180ms);
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        .portfolio-wordmark .glyph:hover {
+            color: var(--maroon-text);
+            transform: translateY(-4px);
+        }
+
+        .glyph-serif {
+            font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .glyph-italic {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 700;
+            padding-right: 0.04em;
+        }
+
+        .glyph-syncopate {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            font-size: 0.74em;
+            letter-spacing: -0.04em;
+        }
+
+        .glyph-phi-ring {
+            position: relative;
+        }
+
+        .glyph-phi-ring::after {
+            content: 'φ';
+            position: absolute;
+            top: -0.26em;
+            right: -0.12em;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.24em;
+            color: var(--maroon-text);
+            opacity: 0.9;
+        }
+
+        @keyframes glyphRise {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-cue-btn {
+            transition: transform 0.22s ease, color 0.22s ease;
+        }
+        .scroll-cue-btn:hover {
+            transform: translateY(2px);
+            color: var(--maroon-text);
+        }
+
+        /* ================= EXISTING STYLES ================= */
         .bg-grid-ornament {
             position: fixed;
             inset: 0;
@@ -367,6 +553,12 @@
             .pulse-dot::after { animation: none !important; }
             .reveal-item { opacity: 1 !important; transform: none !important; transition: none !important; }
             .work-card { transition: none !important; transform: none !important; }
+            .bp-spiral-path, .bp-grid-draw, .portfolio-wordmark .glyph {
+                animation: none !important;
+                stroke-dashoffset: 0 !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
         
         *::-webkit-scrollbar {
@@ -416,11 +608,96 @@
         <span>↗</span>
     </div>
 
-    <div id="setup-banner" class="relative z-10 hidden w-full bg-[#740A03] text-white px-4 py-2.5 text-center font-mono text-[11px]">
+    <div id="setup-banner" class="relative z-20 hidden w-full bg-[#740A03] text-white px-4 py-2.5 text-center font-mono text-[11px]">
         Supabase belum dikonfigurasi di <strong>config.js</strong>.
     </div>
 
-    <header class="relative z-10 w-full border-b border-subtle">
+    <!-- ================= GOLDEN RATIO BLUEPRINT HERO ================= -->
+    <section id="hero-blueprint" class="hero-blueprint-section" aria-label="Golden Ratio Portfolio Hero">
+        <div id="golden-frame" class="golden-canvas-frame">
+            <!-- SVG Blueprint & Fibonacci Golden Spiral -->
+            <svg class="golden-svg-overlay" viewBox="0 0 1618 1000" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Outer Frame -->
+                <rect x="40" y="40" width="1538" height="920" class="bp-stroke bp-grid-draw" />
+
+                <!-- Golden Ratio Vertical Split (61.8% = x: 990.5) -->
+                <line x1="990.5" y1="40" x2="990.5" y2="960" class="bp-stroke-strong bp-grid-draw" />
+
+                <!-- Fibonacci Subdivisions (Right 38.2% block) -->
+                <line x1="990.5" y1="608.8" x2="1578" y2="608.8" class="bp-stroke bp-grid-draw" />
+                <line x1="1214.8" y1="608.8" x2="1214.8" y2="960" class="bp-stroke bp-grid-draw" />
+                <line x1="990.5" y1="747.4" x2="1214.8" y2="747.4" class="bp-stroke bp-grid-draw" />
+                <line x1="1129.1" y1="608.8" x2="1129.1" y2="747.4" class="bp-stroke bp-grid-draw" />
+                <line x1="1129.1" y1="694.4" x2="1214.8" y2="694.4" class="bp-stroke bp-grid-draw" />
+
+                <!-- Horizontal Typographic Alignment Guides -->
+                <line x1="40" y1="365" x2="1578" y2="365" class="bp-stroke" />
+                <line x1="40" y1="635" x2="1578" y2="635" class="bp-stroke" />
+
+                <!-- Diagonal Construction Lines cutting through 'POR' -->
+                <line x1="120" y1="635" x2="540" y2="290" class="bp-stroke" />
+                <line x1="250" y1="290" x2="620" y2="680" class="bp-stroke" />
+
+                <!-- Continuous Golden Ratio Spiral Curve -->
+                <path class="bp-spiral-path"
+                    d="M 40,960
+                       A 950.5,920 0 0,1 990.5,40
+                       A 587.5,568.8 0 0,1 1578,608.8
+                       A 363.2,351.2 0 0,1 1214.8,960
+                       A 224.3,212.6 0 0,1 990.5,747.4
+                       A 138.6,138.6 0 0,1 1129.1,608.8
+                       A 85.7,85.6 0 0,1 1214.8,694.4" />
+
+                <!-- Top Ratio Dimension Arrows -->
+                <line x1="44" y1="95" x2="986" y2="95" class="bp-stroke-strong" />
+                <polyline points="54,89 44,95 54,101" class="bp-stroke-strong" />
+                <polyline points="976,89 986,95 976,101" class="bp-stroke-strong" />
+
+                <line x1="995" y1="95" x2="1574" y2="95" class="bp-stroke-strong" />
+                <polyline points="1005,89 995,95 1005,101" class="bp-stroke-strong" />
+                <polyline points="1564,89 1574,95 1564,101" class="bp-stroke-strong" />
+
+                <!-- Ratio Annotations -->
+                <text x="809" y="25" text-anchor="middle" class="bp-label">1.618</text>
+                <text x="990.5" y="25" text-anchor="middle" class="bp-label" style="font-style: italic; font-size: 14px;">φ</text>
+                <text x="515" y="78" text-anchor="middle" class="bp-label">61.8%</text>
+                <text x="1284" y="78" text-anchor="middle" class="bp-label">38.2%</text>
+                <text x="20" y="500" text-anchor="middle" transform="rotate(-90 20 500)" class="bp-label">1.618</text>
+
+                <!-- Corner Crosshairs -->
+                <g class="bp-stroke-strong">
+                    <line x1="4" y1="20" x2="36" y2="20" /><line x1="20" y1="4" x2="20" y2="36" />
+                    <line x1="1582" y1="20" x2="1614" y2="20" /><line x1="1598" y1="4" x2="1598" y2="36" />
+                    <line x1="4" y1="980" x2="36" y2="980" /><line x1="20" y1="964" x2="20" y2="996" />
+                    <line x1="1582" y1="980" x2="1614" y2="980" /><line x1="1598" y1="964" x2="1598" y2="996" />
+                </g>
+            </svg>
+
+            <!-- Varied Typography Wordmark: PORTFOLIO with Golden Ratio Gimmick -->
+            <h1 id="portfolio-wordmark" class="portfolio-wordmark" aria-label="PORTFOLIO">
+                <span class="glyph glyph-serif" style="--idx:0">P</span><span class="glyph glyph-serif glyph-phi-ring" style="--idx:1">O</span><span class="glyph glyph-italic" style="--idx:2">R</span><span class="glyph glyph-syncopate" style="--idx:3">T</span><span class="glyph glyph-serif" style="--idx:4">F</span><span class="glyph glyph-italic" style="--idx:5">O</span><span class="glyph glyph-serif" style="--idx:6">L</span><span class="glyph glyph-syncopate" style="--idx:7">I</span><span class="glyph glyph-serif" style="--idx:8">O</span>
+            </h1>
+
+            <!-- Bottom-Left Blueprint Coordinate & Scroll Cue -->
+            <div class="absolute bottom-6 left-6 sm:bottom-9 sm:left-11 z-10 flex flex-col gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest">
+                <a href="#about-header" class="scroll-cue-btn inline-flex items-center gap-2 text-primary font-bold">
+                    <span id="ui-hero-scroll">SCROLL DOWN</span>
+                    <span class="text-maroon-hl">↓</span>
+                </a>
+                <span class="text-muted-custom opacity-80">ID // 06°29'S 106°51'E • φ 1.618</span>
+            </div>
+
+            <!-- Top-Right Quick Theme Toggle on Hero -->
+            <div class="absolute top-6 right-6 sm:top-9 sm:right-11 z-10 flex items-center gap-2 font-mono text-[10px]">
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded border border-subtle bg-surface/80 text-muted-custom uppercase tracking-wider">
+                    GOLDEN RATIO GRID
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT & PROFILE HEADER ================= -->
+    <header id="about-header" class="relative z-10 w-full border-b border-subtle">
         <div class="w-full max-w-[1140px] mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-14">
 
             <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-subtle">
@@ -454,9 +731,9 @@
 
             <div class="flex flex-col-reverse md:flex-row md:items-center justify-between gap-8 md:gap-12">
                 <div class="flex-1 space-y-5 min-w-0">
-                    <h1 id="ui-hero-name" class="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-[-0.02em] text-primary leading-[1.15] break-words">
+                    <h2 id="ui-hero-name" class="font-display text-2xl sm:text-4xl lg:text-[42px] font-bold uppercase tracking-[-0.02em] text-primary leading-[1.15] break-words">
                         AHMAD AQIL<br>RAISAL MUJADDID
-                    </h1>
+                    </h2>
 
                     <div id="bio-container" class="space-y-3.5 font-mono text-xs sm:text-[13.5px] text-primary leading-[1.85] max-w-2xl"></div>
 
@@ -1075,6 +1352,7 @@
 
         const TEXT = {
             en: {
+                scrollCue: 'SCROLL DOWN',
                 toLight: 'Light',
                 toDark: 'Dark',
                 profileTitle: 'Profile Photo',
@@ -1133,6 +1411,7 @@
                 resetToast: 'Default portfolio initialized to cloud'
             },
             id: {
+                scrollCue: 'GULIR KE BAWAH',
                 toLight: 'Terang',
                 toDark: 'Gelap',
                 profileTitle: 'Foto Profil',
@@ -1202,6 +1481,25 @@
         }
 
         let appState = cloneDefaults();
+
+        function initGoldenRatioHeroParallax() {
+            const frame = document.getElementById('golden-frame');
+            const wordmark = document.getElementById('portfolio-wordmark');
+            if (!frame || !wordmark) return;
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            frame.addEventListener('pointermove', (e) => {
+                const rect = frame.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                wordmark.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10).toFixed(1)}px, 0)`;
+            }, { passive: true });
+
+            frame.addEventListener('pointerleave', () => {
+                wordmark.style.transform = '';
+            });
+        }
 
         function scrambleHeroName(element, finalLines) {
             if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1393,7 +1691,6 @@
                         projects: Array.isArray(parsed.projects) ? parsed.projects : def.projects
                     };
 
-                    // Kembalikan default role & desc untuk Alan Creative (ac-01) sesuai masing-masing bahasa
                     const acDefault = def.projects.find(p => p.id === 'ac-01');
                     const acCurrent = appState.projects.find(p => p.id === 'ac-01');
                     if (acDefault && acCurrent) {
@@ -1706,6 +2003,7 @@
                 ? 'px-3 py-1 rounded-full btn-maroon cursor-pointer transition-colors'
                 : 'px-3 py-1 rounded-full text-primary hover:opacity-75 cursor-pointer transition-colors';
 
+            document.getElementById('ui-hero-scroll').textContent = t.scrollCue;
             document.getElementById('lbl-edit-profile').textContent = t.editHeaderBio;
             document.getElementById('profile-btn-label').textContent = t.profileBtn;
             document.getElementById('ui-works-heading').textContent = t.worksHeading;
@@ -2012,7 +2310,7 @@
                 `;
             } else if (mode === 'editFooter') {
                 const f = appState.footerData;
-                titleEl.textContent = currentLang === 'id' ? 'EDIT FOOTER' : 'EDIT FOOTER';
+                titleEl.textContent = 'EDIT FOOTER';
                 crudForm.innerHTML = `
                     <input type="text" id="ff-copy" value="${escapeAttr(f.copyright || '')}" placeholder="Copyright text" class="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#1C1C1C] border border-[#333333] font-mono text-xs text-white">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2052,6 +2350,17 @@
             const { mode, payload } = crudContext;
 
             if (mode === 'addWorkplace' || mode === 'editWorkplace') {
+                const key = document.getElementById('wf-key').value.trim();
+                const displayTitle = (document.getElementById('wf-title').value.trim() || key).toUpperCase();
+                const roleEn = document.getElementById('wf-role-en').value.trim();
+                const roleId = document.getElementById('wf-role-id').value.trim();
+                const period = document.getElementById('wf-period').value.trim() || '2025';
+                const sumEn = document.getElementById('wf-sum-en').value.trim();
+                const sumId = document.getElementById('wf-sum-id').value.trim();
+
+                if (!key) { showToast(t.needPlaceName); return; }
+
+                if (mode === 'addWorkplace' || mode === 'editWorkplace') {
                 const key = document.getElementById('wf-key').value.trim();
                 const displayTitle = (document.getElementById('wf-title').value.trim() || key).toUpperCase();
                 const roleEn = document.getElementById('wf-role-en').value.trim();
@@ -2165,6 +2474,7 @@
                     showToast(t.updatedToast);
                 }
             }
+        }
         });
 
         document.getElementById('add-workplace-btn').addEventListener('click', () => openCrudModal('addWorkplace'));
@@ -2230,7 +2540,6 @@
             document.getElementById('proj-modal-period').textContent = proj.period || '';
             document.getElementById('proj-modal-desc').textContent = (proj.desc && proj.desc[currentLang]) || '';
 
-            // Jika form Edit Card sedang terbuka saat ganti bahasa, perbarui field sesuai bahasa aktif
             if (!projInfoForm.classList.contains('hidden')) {
                 document.getElementById('edit-proj-title').value = proj.title || '';
                 document.getElementById('edit-proj-tag').value = (proj.tag && proj.tag[currentLang]) || '';
@@ -2338,7 +2647,6 @@
 
             if (newTitle) proj.title = newTitle;
 
-            // Hanya memperbarui bahasa yang sedang aktif (currentLang)
             if (newTag) {
                 proj.tag = proj.tag || { en: '', id: '' };
                 proj.tag[currentLang] = newTag;
@@ -2721,6 +3029,7 @@
         });
 
         (async function bootstrap() {
+            initGoldenRatioHeroParallax();
             initInteractiveOrnaments();
             applyLanguage('en', false);
             await loadPortfolioFromCloud();
